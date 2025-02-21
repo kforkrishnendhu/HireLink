@@ -1,0 +1,6 @@
+﻿<Properties StartupConfiguration="{A635423D-93C2-435A-AD63-C05E1D195565}|https">
+  <MonoDevelop.Ide.ItemProperties.HireLinkAPI PreferredExecutionTarget="/Applications/Google Chrome.app" FirstBuild="True" />
+  <MonoDevelop.Ide.ItemProperties.HireLink.Models FirstBuild="True" />
+  <MultiItemStartupConfigurations />
+  <MonoDevelop.Ide.ItemProperties.HireLink.Utilities FirstBuild="True" />
+</Properties>

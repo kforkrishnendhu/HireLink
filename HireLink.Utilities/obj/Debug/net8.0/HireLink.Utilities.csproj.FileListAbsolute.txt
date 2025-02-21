@@ -1,0 +1,12 @@
+/Users/krishnendhuarun/BroCamp/BCR04/Week23/HireLinkAPI/HireLink.Utilities/bin/Debug/net8.0/HireLink.Utilities.deps.json
+/Users/krishnendhuarun/BroCamp/BCR04/Week23/HireLinkAPI/HireLink.Utilities/bin/Debug/net8.0/HireLink.Utilities.dll
+/Users/krishnendhuarun/BroCamp/BCR04/Week23/HireLinkAPI/HireLink.Utilities/bin/Debug/net8.0/HireLink.Utilities.pdb
+/Users/krishnendhuarun/BroCamp/BCR04/Week23/HireLinkAPI/HireLink.Utilities/obj/Debug/net8.0/HireLink.Utilities.csproj.AssemblyReference.cache
+/Users/krishnendhuarun/BroCamp/BCR04/Week23/HireLinkAPI/HireLink.Utilities/obj/Debug/net8.0/HireLink.Utilities.GeneratedMSBuildEditorConfig.editorconfig
+/Users/krishnendhuarun/BroCamp/BCR04/Week23/HireLinkAPI/HireLink.Utilities/obj/Debug/net8.0/HireLink.Utilities.AssemblyInfoInputs.cache
+/Users/krishnendhuarun/BroCamp/BCR04/Week23/HireLinkAPI/HireLink.Utilities/obj/Debug/net8.0/HireLink.Utilities.AssemblyInfo.cs
+/Users/krishnendhuarun/BroCamp/BCR04/Week23/HireLinkAPI/HireLink.Utilities/obj/Debug/net8.0/HireLink.Utilities.csproj.CoreCompileInputs.cache
+/Users/krishnendhuarun/BroCamp/BCR04/Week23/HireLinkAPI/HireLink.Utilities/obj/Debug/net8.0/HireLink.Utilities.dll
+/Users/krishnendhuarun/BroCamp/BCR04/Week23/HireLinkAPI/HireLink.Utilities/obj/Debug/net8.0/refint/HireLink.Utilities.dll
+/Users/krishnendhuarun/BroCamp/BCR04/Week23/HireLinkAPI/HireLink.Utilities/obj/Debug/net8.0/HireLink.Utilities.pdb
+/Users/krishnendhuarun/BroCamp/BCR04/Week23/HireLinkAPI/HireLink.Utilities/obj/Debug/net8.0/ref/HireLink.Utilities.dll

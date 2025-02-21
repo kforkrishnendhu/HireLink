@@ -1,0 +1,17 @@
+/Users/krishnendhuarun/BroCamp/BCR04/Week23/HireLinkAPI/HireLink.DataAccess/bin/Debug/net8.0/HireLink.DataAccess.deps.json
+/Users/krishnendhuarun/BroCamp/BCR04/Week23/HireLinkAPI/HireLink.DataAccess/bin/Debug/net8.0/HireLink.DataAccess.runtimeconfig.json
+/Users/krishnendhuarun/BroCamp/BCR04/Week23/HireLinkAPI/HireLink.DataAccess/bin/Debug/net8.0/HireLink.DataAccess.dll
+/Users/krishnendhuarun/BroCamp/BCR04/Week23/HireLinkAPI/HireLink.DataAccess/bin/Debug/net8.0/HireLink.DataAccess.pdb
+/Users/krishnendhuarun/BroCamp/BCR04/Week23/HireLinkAPI/HireLink.DataAccess/bin/Debug/net8.0/HireLink.Models.dll
+/Users/krishnendhuarun/BroCamp/BCR04/Week23/HireLinkAPI/HireLink.DataAccess/bin/Debug/net8.0/HireLink.Models.pdb
+/Users/krishnendhuarun/BroCamp/BCR04/Week23/HireLinkAPI/HireLink.DataAccess/obj/Debug/net8.0/HireLink.DataAccess.csproj.AssemblyReference.cache
+/Users/krishnendhuarun/BroCamp/BCR04/Week23/HireLinkAPI/HireLink.DataAccess/obj/Debug/net8.0/HireLink.DataAccess.GeneratedMSBuildEditorConfig.editorconfig
+/Users/krishnendhuarun/BroCamp/BCR04/Week23/HireLinkAPI/HireLink.DataAccess/obj/Debug/net8.0/HireLink.DataAccess.AssemblyInfoInputs.cache
+/Users/krishnendhuarun/BroCamp/BCR04/Week23/HireLinkAPI/HireLink.DataAccess/obj/Debug/net8.0/HireLink.DataAccess.AssemblyInfo.cs
+/Users/krishnendhuarun/BroCamp/BCR04/Week23/HireLinkAPI/HireLink.DataAccess/obj/Debug/net8.0/HireLink.DataAccess.csproj.CoreCompileInputs.cache
+/Users/krishnendhuarun/BroCamp/BCR04/Week23/HireLinkAPI/HireLink.DataAccess/obj/Debug/net8.0/HireLink.B497CFF0.Up2Date
+/Users/krishnendhuarun/BroCamp/BCR04/Week23/HireLinkAPI/HireLink.DataAccess/obj/Debug/net8.0/HireLink.DataAccess.dll
+/Users/krishnendhuarun/BroCamp/BCR04/Week23/HireLinkAPI/HireLink.DataAccess/obj/Debug/net8.0/refint/HireLink.DataAccess.dll
+/Users/krishnendhuarun/BroCamp/BCR04/Week23/HireLinkAPI/HireLink.DataAccess/obj/Debug/net8.0/HireLink.DataAccess.pdb
+/Users/krishnendhuarun/BroCamp/BCR04/Week23/HireLinkAPI/HireLink.DataAccess/obj/Debug/net8.0/HireLink.DataAccess.genruntimeconfig.cache
+/Users/krishnendhuarun/BroCamp/BCR04/Week23/HireLinkAPI/HireLink.DataAccess/obj/Debug/net8.0/ref/HireLink.DataAccess.dll
