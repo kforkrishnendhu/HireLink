@@ -12,3 +12,4 @@
 /Users/krishnendhuarun/BroCamp/BCR04/Week23/HireLinkAPI/HireLink.Models/obj/Debug/net8.0/HireLink.Models.pdb
 /Users/krishnendhuarun/BroCamp/BCR04/Week23/HireLinkAPI/HireLink.Models/obj/Debug/net8.0/HireLink.Models.genruntimeconfig.cache
 /Users/krishnendhuarun/BroCamp/BCR04/Week23/HireLinkAPI/HireLink.Models/obj/Debug/net8.0/ref/HireLink.Models.dll
+/Users/krishnendhuarun/BroCamp/BCR04/Week23/HireLinkAPI/HireLink.Models/obj/Debug/net8.0/HireLink.Models.sourcelink.json

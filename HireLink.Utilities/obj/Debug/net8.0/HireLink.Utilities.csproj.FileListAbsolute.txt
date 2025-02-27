@@ -10,3 +10,4 @@
 /Users/krishnendhuarun/BroCamp/BCR04/Week23/HireLinkAPI/HireLink.Utilities/obj/Debug/net8.0/refint/HireLink.Utilities.dll
 /Users/krishnendhuarun/BroCamp/BCR04/Week23/HireLinkAPI/HireLink.Utilities/obj/Debug/net8.0/HireLink.Utilities.pdb
 /Users/krishnendhuarun/BroCamp/BCR04/Week23/HireLinkAPI/HireLink.Utilities/obj/Debug/net8.0/ref/HireLink.Utilities.dll
+/Users/krishnendhuarun/BroCamp/BCR04/Week23/HireLinkAPI/HireLink.Utilities/obj/Debug/net8.0/HireLink.Utilities.sourcelink.json

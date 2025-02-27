@@ -15,3 +15,4 @@
 /Users/krishnendhuarun/BroCamp/BCR04/Week23/HireLinkAPI/HireLink.DataAccess/obj/Debug/net8.0/HireLink.DataAccess.pdb
 /Users/krishnendhuarun/BroCamp/BCR04/Week23/HireLinkAPI/HireLink.DataAccess/obj/Debug/net8.0/HireLink.DataAccess.genruntimeconfig.cache
 /Users/krishnendhuarun/BroCamp/BCR04/Week23/HireLinkAPI/HireLink.DataAccess/obj/Debug/net8.0/ref/HireLink.DataAccess.dll
+/Users/krishnendhuarun/BroCamp/BCR04/Week23/HireLinkAPI/HireLink.DataAccess/obj/Debug/net8.0/HireLink.DataAccess.sourcelink.json

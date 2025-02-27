@@ -24,6 +24,10 @@ namespace HireLink.Models.Models
         public DateTime? UpdatedAt { get; set; }
 
         public string Status { get; set; } = "Active";
+
+        public string? OtpCode { get; set; }     
+        public DateTime? OtpExpiry { get; set; } 
+        public bool IsVerified { get; set; } = false; 
     }
 }
 
