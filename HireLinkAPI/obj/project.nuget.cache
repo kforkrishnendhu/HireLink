@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "PrDIEJlylC2du73JrJRyj+xQX3fsbmBRD62ma6/vDKfk609ZnSu3s7Xs1q+6vnI+r/6WoLQSgekwnDFCQml+nw==",
+  "dgSpecHash": "niH7xZLSH+GhlUXxgYlqMab6IfibjAwBBPI9Lxxbv79MZxueRvYAeIgsRK82Hv9htj4fKF02LE12fk9MKjnEeg==",
   "success": true,
   "projectFilePath": "/Users/krishnendhuarun/BroCamp/BCR04/Week23/HireLinkAPI/HireLinkAPI/HireLinkAPI.csproj",
   "expectedPackageFiles": [
@@ -31,6 +31,7 @@
     "/Users/krishnendhuarun/.nuget/packages/microsoft.extensions.apidescription.server/6.0.5/microsoft.extensions.apidescription.server.6.0.5.nupkg.sha512",
     "/Users/krishnendhuarun/.nuget/packages/microsoft.extensions.caching.abstractions/9.0.2/microsoft.extensions.caching.abstractions.9.0.2.nupkg.sha512",
     "/Users/krishnendhuarun/.nuget/packages/microsoft.extensions.caching.memory/9.0.2/microsoft.extensions.caching.memory.9.0.2.nupkg.sha512",
+    "/Users/krishnendhuarun/.nuget/packages/microsoft.extensions.caching.stackexchangeredis/9.0.2/microsoft.extensions.caching.stackexchangeredis.9.0.2.nupkg.sha512",
     "/Users/krishnendhuarun/.nuget/packages/microsoft.extensions.configuration/9.0.2/microsoft.extensions.configuration.9.0.2.nupkg.sha512",
     "/Users/krishnendhuarun/.nuget/packages/microsoft.extensions.configuration.abstractions/9.0.2/microsoft.extensions.configuration.abstractions.9.0.2.nupkg.sha512",
     "/Users/krishnendhuarun/.nuget/packages/microsoft.extensions.configuration.binder/9.0.0/microsoft.extensions.configuration.binder.9.0.0.nupkg.sha512",
@@ -63,6 +64,8 @@
     "/Users/krishnendhuarun/.nuget/packages/microsoft.win32.systemevents/6.0.0/microsoft.win32.systemevents.6.0.0.nupkg.sha512",
     "/Users/krishnendhuarun/.nuget/packages/mimekit/4.10.0/mimekit.4.10.0.nupkg.sha512",
     "/Users/krishnendhuarun/.nuget/packages/mono.texttemplating/2.2.1/mono.texttemplating.2.2.1.nupkg.sha512",
+    "/Users/krishnendhuarun/.nuget/packages/newtonsoft.json/13.0.3/newtonsoft.json.13.0.3.nupkg.sha512",
+    "/Users/krishnendhuarun/.nuget/packages/pipelines.sockets.unofficial/2.2.8/pipelines.sockets.unofficial.2.2.8.nupkg.sha512",
     "/Users/krishnendhuarun/.nuget/packages/serilog/4.2.0/serilog.4.2.0.nupkg.sha512",
     "/Users/krishnendhuarun/.nuget/packages/serilog.aspnetcore/9.0.0/serilog.aspnetcore.9.0.0.nupkg.sha512",
     "/Users/krishnendhuarun/.nuget/packages/serilog.extensions.hosting/9.0.0/serilog.extensions.hosting.9.0.0.nupkg.sha512",
@@ -72,6 +75,7 @@
     "/Users/krishnendhuarun/.nuget/packages/serilog.sinks.console/6.0.0/serilog.sinks.console.6.0.0.nupkg.sha512",
     "/Users/krishnendhuarun/.nuget/packages/serilog.sinks.debug/3.0.0/serilog.sinks.debug.3.0.0.nupkg.sha512",
     "/Users/krishnendhuarun/.nuget/packages/serilog.sinks.file/6.0.0/serilog.sinks.file.6.0.0.nupkg.sha512",
+    "/Users/krishnendhuarun/.nuget/packages/stackexchange.redis/2.7.27/stackexchange.redis.2.7.27.nupkg.sha512",
     "/Users/krishnendhuarun/.nuget/packages/swashbuckle.aspnetcore/6.4.0/swashbuckle.aspnetcore.6.4.0.nupkg.sha512",
     "/Users/krishnendhuarun/.nuget/packages/swashbuckle.aspnetcore.swagger/6.4.0/swashbuckle.aspnetcore.swagger.6.4.0.nupkg.sha512",
     "/Users/krishnendhuarun/.nuget/packages/swashbuckle.aspnetcore.swaggergen/6.4.0/swashbuckle.aspnetcore.swaggergen.6.4.0.nupkg.sha512",

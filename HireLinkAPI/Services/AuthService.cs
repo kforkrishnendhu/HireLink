@@ -6,8 +6,10 @@ using HireLink.DataAccess.Repositories;
 using HireLink.Models.DTO;
 using HireLink.Models.Models;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Caching.Distributed;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.IdentityModel.Tokens;
+using Newtonsoft.Json;
 using static System.Net.WebRequestMethods;
  
 namespace HireLinkAPI.Services
@@ -19,14 +21,14 @@ namespace HireLinkAPI.Services
         private readonly IConfiguration _configuration;
         private readonly IEmailService _emailService;
         private readonly ILogger<AuthService> _logger;
-        private readonly IMemoryCache _cache;
+        private readonly IDistributedCache _cache;
 
         public AuthService(IUserRepository userRepository,
             IPasswordHasher<User> passwordHasher,
             IConfiguration configuration,
             IEmailService emailService,
             ILogger<AuthService> logger,
-            IMemoryCache cache)
+            IDistributedCache cache)
 		{
 			_userRepository = userRepository;
             _passwordHasher = passwordHasher;
@@ -40,20 +42,48 @@ namespace HireLinkAPI.Services
         {
             _logger.LogInformation("User login attempt: {Email}", userLoginDto.Email);
 
+            ///////in memory caching
+            ///
+            //string cacheKey = $"User_{userLoginDto.Email}";
+            //if (!_cache.TryGetValue(cacheKey, out User? user))
+            //{
+            //    _logger.LogInformation("Fetching user from DB: {Email}", userLoginDto.Email);
+            //    user = await _userRepository.GetUserByEmailAsync(userLoginDto.Email);
+
+            //    if (user != null)
+            //    {
+            //        _cache.Set(cacheKey, user, TimeSpan.FromMinutes(10)); // Store in cache for 10 minutes
+            //    }
+            //}
+            //else
+            //{
+            //    _logger.LogInformation("User fetched from cache: {Email}", userLoginDto.Email);
+            //}
+
+            /////////Redis caching
+
             string cacheKey = $"User_{userLoginDto.Email}";
-            if (!_cache.TryGetValue(cacheKey, out User? user))
+            string? cachedUser = await _cache.GetStringAsync(cacheKey);
+            User? user;
+
+            if (!string.IsNullOrEmpty(cachedUser))
+            {
+                _logger.LogInformation("User fetched from Redis cache: {Email}", userLoginDto.Email);
+                user = JsonConvert.DeserializeObject<User>(cachedUser);
+            }
+            else
             {
                 _logger.LogInformation("Fetching user from DB: {Email}", userLoginDto.Email);
                 user = await _userRepository.GetUserByEmailAsync(userLoginDto.Email);
 
                 if (user != null)
                 {
-                    _cache.Set(cacheKey, user, TimeSpan.FromMinutes(10)); // Store in cache for 10 minutes
+                    await _cache.SetStringAsync(cacheKey, JsonConvert.SerializeObject(user),
+                        new DistributedCacheEntryOptions
+                        {
+                            AbsoluteExpirationRelativeToNow = TimeSpan.FromMinutes(10)
+                        });
                 }
-            }
-            else
-            {
-                _logger.LogInformation("User fetched from cache: {Email}", userLoginDto.Email);
             }
 
             if (user == null)
@@ -120,6 +150,10 @@ namespace HireLinkAPI.Services
                 Role = userRegisterDto.Role
             };
             await _userRepository.AddUserAsync(user);
+
+            // Remove outdated cache
+            _cache.Remove("AllUsers");
+
             return "User registered successfully.";
         }
 

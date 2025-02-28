@@ -49,7 +49,11 @@ Log.Logger = new LoggerConfiguration()
 
 builder.Host.UseSerilog(); // Replace default logger with Serilog
 
-
+//Redis configuration
+builder.Services.AddStackExchangeRedisCache(options =>
+{
+    options.Configuration = builder.Configuration["Redis:ConnectionString"];
+});
 
 builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
