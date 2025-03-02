@@ -1,6 +1,51 @@
 ﻿<Properties StartupConfiguration="{A635423D-93C2-435A-AD63-C05E1D195565}|https">
-  <MonoDevelop.Ide.ItemProperties.HireLinkAPI PreferredExecutionTarget="/Applications/Google Chrome.app" FirstBuild="True" />
-  <MonoDevelop.Ide.ItemProperties.HireLink.Models FirstBuild="True" />
+  <MonoDevelop.Ide.ItemProperties.HireLinkAPI PreferredExecutionTarget="/Applications/Google Chrome.app" />
+  <MonoDevelop.Ide.DebuggingService.PinnedWatches />
+  <MonoDevelop.Ide.Workspace ActiveConfiguration="Debug" />
   <MultiItemStartupConfigurations />
-  <MonoDevelop.Ide.ItemProperties.HireLink.Utilities FirstBuild="True" />
+  <MonoDevelop.Ide.DebuggingService.Breakpoints>
+    <BreakpointStore />
+  </MonoDevelop.Ide.DebuggingService.Breakpoints>
+  <MonoDevelop.Ide.Workbench ActiveDocument="HireLinkAPI/Services/AuthService.cs">
+    <Files>
+      <File FileName="HireLinkAPI/Controllers/AuthController.cs" Line="25" Column="10" />
+      <File FileName="HireLinkAPI/Services/AuthService.cs" Line="60" Column="35" />
+      <File FileName="HireLink.Models/Models/User.cs" Line="25" Column="1" />
+      <File FileName="HireLink.Models/DTO/UserLoginDto.cs" Line="11" Column="1" />
+      <File FileName="HireLink.Models/DTO/UserRegisterDto.cs" Line="11" Column="8" />
+      <File FileName="HireLinkAPI/Services/IAuthService.cs" Line="17" Column="1" />
+      <File FileName="HireLink.Models/DTO/LoginResultDto.cs" Line="12" Column="1" />
+      <File FileName="HireLink.Models/DTO/OtpResponseDto.cs" Line="11" Column="1" />
+      <File FileName="HireLink.Models/DTO/OtpRequestDto.cs" Line="8" Column="6" />
+      <File FileName="HireLink.Models/DTO/OtpVerificationDto.cs" Line="8" Column="7" />
+      <File FileName="HireLink.DataAccess/Repositories/UserRepository.cs" Line="49" Column="1" />
+      <File FileName="HireLinkAPI/appsettings.json" Line="40" Column="20" />
+      <File FileName="HireLinkAPI/Services/IEmailService.cs" Line="8" Column="3" />
+      <File FileName="HireLinkAPI/Services/EmailService.cs" Line="24" Column="1" />
+      <File FileName="HireLinkAPI/Program.cs" Line="55" Column="35" />
+      <File FileName="HireLink.Models/DTO/ResendOtpDto.cs" Line="6" Column="59" />
+      <File FileName="HireLink.DataAccess/Repositories/IUserRepository.cs" Line="7" Column="21" />
+    </Files>
+    <Pads>
+      <Pad Id="ProjectPad">
+        <State name="__root__">
+          <Node name="HireLinkAPI" selected="True">
+            <Node name="HireLink.DataAccess" expanded="True">
+              <Node name="Data" expanded="True" />
+              <Node name="Repositories" expanded="True" />
+            </Node>
+            <Node name="HireLink.Models" expanded="True">
+              <Node name="Models" expanded="True" />
+            </Node>
+            <Node name="HireLink.Utilities" expanded="True" />
+            <Node name="HireLinkAPI" expanded="True">
+              <Node name="Controllers" expanded="True" />
+              <Node name="Logs" expanded="True" />
+              <Node name="Services" expanded="True" />
+            </Node>
+          </Node>
+        </State>
+      </Pad>
+    </Pads>
+  </MonoDevelop.Ide.Workbench>
 </Properties>

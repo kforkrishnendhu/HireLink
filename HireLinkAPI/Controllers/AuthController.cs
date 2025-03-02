@@ -24,13 +24,16 @@ namespace HireLinkAPI.Controllers
         public async Task<IActionResult> Register([FromBody] UserRegisterDto userRegisterDto)
         {
             if (!ModelState.IsValid)
-                return BadRequest(ModelState);
+                return BadRequest(new { success = false, message = "Invalid input data." });
 
             var result = await _authService.RegisterUserAsync(userRegisterDto);
             if (result == null)
-                return BadRequest(new { message = "Failed to register user." });
+                return BadRequest(new { success = false, message = "Failed to register user." });
 
-            return Ok(new { message = result });
+            if (result == "User already exists..")
+                return BadRequest(new { success = false, message = "User already exists.." });
+
+            return Ok(new { success = true, message = result });
         }
 
         [HttpPost("login")]

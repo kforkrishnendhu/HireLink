@@ -9,9 +9,28 @@ using Microsoft.EntityFrameworkCore;
 using Serilog;
 using Microsoft.IdentityModel.Tokens;
 
+
+//Login credentials:
+//Admin
+//    kforkrishnendhu@gmail.com
+//    krish@123
+
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
+
+var corsPolicy = "_myAllowSpecificOrigins";
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy(corsPolicy,
+        policy =>
+        {
+            policy.WithOrigins("http://localhost:53600") // Update if your Angular URL is different
+                  .AllowAnyHeader()
+                  .AllowAnyMethod();
+        });
+});
 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultDBConnection")));
@@ -77,6 +96,8 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseSerilogRequestLogging(); // Log every request using serilog
+
+app.UseCors(corsPolicy);
 
 
 app.UseHttpsRedirection();

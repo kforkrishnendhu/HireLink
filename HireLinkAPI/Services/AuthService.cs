@@ -121,7 +121,7 @@ namespace HireLinkAPI.Services
             {
             new Claim(JwtRegisteredClaimNames.Sub, user.UserId.ToString()),
             new Claim(ClaimTypes.Email, user.Email!),
-            new Claim(ClaimTypes.Role, user.Role ?? "User"),
+            new Claim(ClaimTypes.Role, user.Role ?? "JobSeeker"),
             new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())
         };
 
