@@ -1,5 +1,4 @@
-﻿using System;
-namespace HireLinkAPI.Services
+﻿namespace HireLinkAPI.Services
 {
 	public interface IEmailService
 	{

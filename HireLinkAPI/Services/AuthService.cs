@@ -1,18 +1,4 @@
-﻿using System;
-using System.IdentityModel.Tokens.Jwt;
-using System.Security.Claims;
-using System.Text;
-using HireLink.DataAccess.Repositories;
-using HireLink.Models.DTO;
-using HireLink.Models.Models;
-using Microsoft.AspNetCore.Identity;
-using Microsoft.Extensions.Caching.Distributed;
-using Microsoft.Extensions.Caching.Memory;
-using Microsoft.IdentityModel.Tokens;
-using Newtonsoft.Json;
-using static System.Net.WebRequestMethods;
- 
-namespace HireLinkAPI.Services
+﻿namespace HireLinkAPI.Services
 {
 	public class AuthService : IAuthService
 	{
@@ -40,6 +26,7 @@ namespace HireLinkAPI.Services
 
         public async Task<LoginResultDto> LoginUserAsync(UserLoginDto userLoginDto)
         {
+
             _logger.LogInformation("User login attempt: {Email}", userLoginDto.Email);
 
             ///////in memory caching

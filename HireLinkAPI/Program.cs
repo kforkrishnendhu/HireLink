@@ -1,16 +1,4 @@
-﻿using System.Text;
-using HireLink.DataAccess.Data;
-using HireLink.DataAccess.Repositories;
-using HireLink.Models.Models;
-using HireLinkAPI.Services;
-using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.EntityFrameworkCore;
-using Serilog;
-using Microsoft.IdentityModel.Tokens;
-
-
-//Login credentials:
+﻿//Login credentials:
 //Admin
 //    kforkrishnendhu@gmail.com
 //    krish@123
@@ -26,7 +14,7 @@ builder.Services.AddCors(options =>
     options.AddPolicy(corsPolicy,
         policy =>
         {
-            policy.WithOrigins("http://localhost:53600") // Update if your Angular URL is different
+            policy.WithOrigins("http://localhost:52161") 
                   .AllowAnyHeader()
                   .AllowAnyMethod();
         });
@@ -34,6 +22,29 @@ builder.Services.AddCors(options =>
 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultDBConnection")));
+
+// Add controllers and Fluent Validation
+builder.Services.AddControllers().AddFluentValidation(fv =>
+{
+    fv.RegisterValidatorsFromAssemblyContaining<UserLoginDtoValidator>();
+    fv.AutomaticValidationEnabled = true;
+});
+
+// Suppress default ModelState validation to allow Fluent Validation to handle it
+builder.Services.Configure<ApiBehaviorOptions>(options =>
+{
+    options.SuppressModelStateInvalidFilter = true;
+});
+
+// Explicitly register Fluent Validation services
+builder.Services.AddFluentValidationAutoValidation();
+builder.Services.AddValidatorsFromAssembly(Assembly.GetExecutingAssembly());
+
+// Register DTO Validator manually (optional)
+builder.Services.AddScoped<IValidator<UserLoginDto>, UserLoginDtoValidator>();
+builder.Services.AddScoped<IValidator<UserRegisterDto>, UserRegisterDtoValidator>();
+
+
 
 builder.Services.AddAuthentication(options =>
 {
@@ -57,6 +68,41 @@ builder.Services.AddAuthentication(options =>
     };
 });
 
+// Add authorization
+builder.Services.AddAuthorization();
+
+// Add Swagger with JWT support
+builder.Services.AddSwaggerGen(c =>
+{
+    c.SwaggerDoc("v1", new OpenApiInfo { Title = "HireLink API", Version = "v1" });
+
+    // Add JWT Authentication to Swagger
+    c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+    {
+        Name = "Authorization",
+        Type = SecuritySchemeType.Http,
+        Scheme = "Bearer",
+        BearerFormat = "JWT",
+        In = ParameterLocation.Header,
+        Description = "Enter 'Bearer {your_token_here}' to authenticate",
+    });
+
+    c.AddSecurityRequirement(new OpenApiSecurityRequirement
+    {
+        {
+            new OpenApiSecurityScheme
+            {
+                Reference = new OpenApiReference
+                {
+                    Type = ReferenceType.SecurityScheme,
+                    Id = "Bearer"
+                }
+            },
+            new string[] {}
+        }
+    });
+});
+
 
 // Configure Serilog
 Log.Logger = new LoggerConfiguration()
@@ -74,17 +120,22 @@ builder.Services.AddStackExchangeRedisCache(options =>
     options.Configuration = builder.Configuration["Redis:ConnectionString"];
 });
 
-builder.Services.AddControllers();
+
+
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-builder.Services.AddScoped<IUserRepository, UserRepository>();
+builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>)); // Register Generic Repository
+builder.Services.AddScoped<IUserRepository, UserRepository>(); // Register UserRepository
+
 builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<IAdminService, AdminService>();
 builder.Services.AddScoped<IEmailService, EmailService>();
 builder.Services.AddSingleton<IPasswordHasher<User>, PasswordHasher<User>>();
 builder.Services.AddMemoryCache(); // For in memory caching
 builder.Services.AddLogging();
+
 
 var app = builder.Build();
 
@@ -99,10 +150,13 @@ app.UseSerilogRequestLogging(); // Log every request using serilog
 
 app.UseCors(corsPolicy);
 
-
 app.UseHttpsRedirection();
 
+app.UseAuthentication();
+
 app.UseAuthorization();
+
+app.UseMiddleware<RoleMiddleWare>();    //custom role middleware.
 
 app.MapControllers();
 

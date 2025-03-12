@@ -1,24 +1,18 @@
-﻿using System;
-using HireLink.DataAccess.Data;
-using HireLink.Models.Models;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Caching.Memory;
-using Microsoft.Extensions.Logging;
-
+﻿
 namespace HireLink.DataAccess.Repositories
 {
-    public class UserRepository : IUserRepository
+    public class UserRepository : Repository<User>, IUserRepository
     {
         private readonly ApplicationDbContext _context;
         private readonly IMemoryCache _cache;
         private readonly ILogger<UserRepository> _logger;
 
         public UserRepository(ApplicationDbContext context, IMemoryCache cache, ILogger<UserRepository> logger)
+            : base(context)  // Calls the base Repository<T> constructor
         {
-            _context = context;
             _cache = cache;
-            _logger = logger;  
-        } 
+            _logger = logger;
+        }
 
         public async Task<User?> GetUserByEmailAsync(string email)
         {
@@ -41,21 +35,47 @@ namespace HireLink.DataAccess.Repositories
             return user;
         }
 
-        public async Task AddUserAsync(User user)
-        {
-            await _context.Users.AddAsync(user);
-            await _context.SaveChangesAsync();
-        }
-
         public async Task<bool> UserExistsAsync(string email)
         {
             return await _context.Users.AnyAsync(u => u.Email == email);
         }
 
-        public async Task UpdateUserAsync(User user)
+        // Job Seeker Management
+        public async Task<IEnumerable<JobSeekerDto>> GetAllJobSeekersAsync()
         {
-            _context.Users.Update(user);
-            await _context.SaveChangesAsync();
+            return await _context.Users
+                .Where(u => u.Role == "JobSeeker")
+                .Select(u => new JobSeekerDto
+                    {
+                        UserId = u.UserId,
+                        FullName = u.FullName,
+                        Email = u.Email
+                    })
+                    .ToListAsync();
+        }
+
+        public async Task<User?> GetJobSeekerByIdAsync(int id)
+        {
+            return await _context.Users.FirstOrDefaultAsync(u => u.UserId == id && u.Role == "JobSeeker");
+        }
+
+        // Company Management
+        public async Task<IEnumerable<CompanyDto>> GetAllCompaniesAsync()
+        {
+            return await _context.Users
+                .Where(u => u.Role == "Company")
+                .Select(u => new CompanyDto
+                {
+                    UserId = u.UserId,
+                    FullName = u.FullName,
+                    Email = u.Email
+                })
+                    .ToListAsync();
+        }
+
+        public async Task<User?> GetCompanyByIdAsync(int id)
+        {
+            return await _context.Users.FirstOrDefaultAsync(u => u.UserId == id && u.Role == "Company");
         }
     }
 }

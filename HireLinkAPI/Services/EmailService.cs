@@ -1,8 +1,4 @@
-﻿using System;
-using MailKit.Net.Smtp;
-using MimeKit;
-
-namespace HireLinkAPI.Services
+﻿namespace HireLinkAPI.Services
 {
 	public class EmailService : IEmailService
 	{

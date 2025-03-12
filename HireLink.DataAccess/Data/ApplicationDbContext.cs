@@ -1,9 +1,4 @@
-﻿using System;
-using HireLink.Models.Models;
-using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore;
-
-namespace HireLink.DataAccess.Data
+﻿namespace HireLink.DataAccess.Data
 {
 	public class ApplicationDbContext : DbContext
     {

@@ -1,12 +1,18 @@
-﻿using HireLink.Models.Models;
-
-namespace HireLink.DataAccess.Repositories
+﻿namespace HireLink.DataAccess.Repositories
 {
-    public interface IUserRepository
+    public interface IUserRepository : IRepository<User>
     {
+        //here in this repository We add only custom methods specific to User (like GetUserByEmailAsync).
+
         Task<User?> GetUserByEmailAsync(string email);
-        Task AddUserAsync(User user);
         Task<bool> UserExistsAsync(string email);
-        Task UpdateUserAsync(User user);
+
+        // Job Seeker Management
+        Task<IEnumerable<JobSeekerDto>> GetAllJobSeekersAsync();
+        Task<User?> GetJobSeekerByIdAsync(int id);
+
+        // Company Management
+        Task<IEnumerable<CompanyDto>> GetAllCompaniesAsync();
+        Task<User?> GetCompanyByIdAsync(int id);
     }
 }

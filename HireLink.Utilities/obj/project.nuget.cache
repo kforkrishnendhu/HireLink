@@ -1,10 +1,13 @@
 {
   "version": 2,
-  "dgSpecHash": "4IEHz0RFNJcPjNhcDS7s2HwZ2//c+JapZUiKG0EtNpJfUeqv9s9TMIZ8TYRcIUxPT9qXOkG9OG5Rf0faYL1aaA==",
+  "dgSpecHash": "vItsTVl6bZkKWoNToqO/FxHalLOBRuQktW7t7SE9dSyJeSLCYX7/q1NSsz/j40cna6mfoKX8C6av0N42vaBntw==",
   "success": true,
   "projectFilePath": "/Users/krishnendhuarun/BroCamp/BCR04/Week23/HireLinkAPI/HireLink.Utilities/HireLink.Utilities.csproj",
   "expectedPackageFiles": [
     "/Users/krishnendhuarun/.nuget/packages/bouncycastle.cryptography/2.5.0/bouncycastle.cryptography.2.5.0.nupkg.sha512",
+    "/Users/krishnendhuarun/.nuget/packages/fluentvalidation/11.5.1/fluentvalidation.11.5.1.nupkg.sha512",
+    "/Users/krishnendhuarun/.nuget/packages/fluentvalidation.aspnetcore/11.3.0/fluentvalidation.aspnetcore.11.3.0.nupkg.sha512",
+    "/Users/krishnendhuarun/.nuget/packages/fluentvalidation.dependencyinjectionextensions/11.5.1/fluentvalidation.dependencyinjectionextensions.11.5.1.nupkg.sha512",
     "/Users/krishnendhuarun/.nuget/packages/mailkit/4.10.0/mailkit.4.10.0.nupkg.sha512",
     "/Users/krishnendhuarun/.nuget/packages/microsoft.aspnetcore.authentication.jwtbearer/8.0.13/microsoft.aspnetcore.authentication.jwtbearer.8.0.13.nupkg.sha512",
     "/Users/krishnendhuarun/.nuget/packages/microsoft.aspnetcore.cryptography.internal/8.0.5/microsoft.aspnetcore.cryptography.internal.8.0.5.nupkg.sha512",

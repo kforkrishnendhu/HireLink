@@ -1,31 +1,30 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using HireLink.Models.DTO;
-using HireLinkAPI.Services;
-using Microsoft.AspNetCore.Mvc;
-
-// For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
- 
-namespace HireLinkAPI.Controllers
+﻿namespace HireLinkAPI.Controllers
 {
     [Route("api/[controller]")]
     public class AuthController : Controller
     {
         private readonly IAuthService _authService;
+        private readonly IValidator<UserLoginDto> _validatorlogin;
 
-        public AuthController(IAuthService authService)
+        private readonly IValidator<UserRegisterDto> _validatorreg;
+
+        public AuthController(IAuthService authService, IValidator<UserLoginDto> validatorlogin, IValidator<UserRegisterDto> validatorreg)
         {
             _authService = authService;
+            _validatorlogin = validatorlogin;
+            _validatorreg = validatorreg;
         } 
 
         [HttpPost("register")]
         public async Task<IActionResult> Register([FromBody] UserRegisterDto userRegisterDto)
         {
-            if (!ModelState.IsValid)
-                return BadRequest(new { success = false, message = "Invalid input data." });
+            var validationResult = await _validatorreg.ValidateAsync(userRegisterDto);
 
+            if (!validationResult.IsValid)
+            {
+                return BadRequest(validationResult.Errors.Select(e => new { e.PropertyName, e.ErrorMessage }));
+            }
+           
             var result = await _authService.RegisterUserAsync(userRegisterDto);
             if (result == null)
                 return BadRequest(new { success = false, message = "Failed to register user." });
@@ -33,14 +32,23 @@ namespace HireLinkAPI.Controllers
             if (result == "User already exists..")
                 return BadRequest(new { success = false, message = "User already exists.." });
 
-            return Ok(new { success = true, message = result });
+            // Call OTP Generation & Sending after successful registration
+            var otpSent = await _authService.GenerateAndSendOtpAsync(userRegisterDto.Email);
+            if (!otpSent.Success)
+                return BadRequest(new { success = false, message = "Failed to send OTP. Please try again." });
+
+            return Ok(new { success = true, message = "Registration successful. OTP sent to email." });
         }
 
         [HttpPost("login")]
         public async Task<IActionResult> Login([FromBody] UserLoginDto userLoginDto)
         {
-            if (!ModelState.IsValid)
-                return BadRequest(ModelState);
+            var validationResult = await _validatorlogin.ValidateAsync(userLoginDto);
+
+            if (!validationResult.IsValid)
+            {
+                return BadRequest(validationResult.Errors.Select(e => new { e.PropertyName, e.ErrorMessage }));
+            }
 
             var result = await _authService.LoginUserAsync(userLoginDto);
             if (!result.Success)
@@ -49,12 +57,12 @@ namespace HireLinkAPI.Controllers
             return Ok(new { message = result.Message, token = result.Token });
         }
 
-        [HttpPost("send-otp")]
-        public async Task<IActionResult> SendOtp([FromBody] OtpRequestDto request)
-        {
-            var result = await _authService.GenerateAndSendOtpAsync(request.Email);
-            return Ok(result);
-        }
+        //[HttpPost("send-otp")]
+        //public async Task<IActionResult> SendOtp([FromBody] OtpRequestDto request)
+        //{
+        //    var result = await _authService.GenerateAndSendOtpAsync(request.Email);
+        //    return Ok(result);
+        //}
 
         [HttpPost("verify-otp")]
         public async Task<IActionResult> VerifyOtp([FromBody] OtpVerificationDto request)

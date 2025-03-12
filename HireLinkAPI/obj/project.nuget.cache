@@ -1,12 +1,15 @@
 {
   "version": 2,
-  "dgSpecHash": "niH7xZLSH+GhlUXxgYlqMab6IfibjAwBBPI9Lxxbv79MZxueRvYAeIgsRK82Hv9htj4fKF02LE12fk9MKjnEeg==",
+  "dgSpecHash": "VXQJkzGEnM6HTe46x3XjsOXSXUYPdCD3atAdPYz8bWU4POLiR7Vl9bmPLt6jKmEuls6P3MTS2cRbCV9OVtm3/g==",
   "success": true,
   "projectFilePath": "/Users/krishnendhuarun/BroCamp/BCR04/Week23/HireLinkAPI/HireLinkAPI/HireLinkAPI.csproj",
   "expectedPackageFiles": [
     "/Users/krishnendhuarun/.nuget/packages/azure.core/1.35.0/azure.core.1.35.0.nupkg.sha512",
     "/Users/krishnendhuarun/.nuget/packages/azure.identity/1.10.3/azure.identity.1.10.3.nupkg.sha512",
     "/Users/krishnendhuarun/.nuget/packages/bouncycastle.cryptography/2.5.0/bouncycastle.cryptography.2.5.0.nupkg.sha512",
+    "/Users/krishnendhuarun/.nuget/packages/fluentvalidation/11.5.1/fluentvalidation.11.5.1.nupkg.sha512",
+    "/Users/krishnendhuarun/.nuget/packages/fluentvalidation.aspnetcore/11.3.0/fluentvalidation.aspnetcore.11.3.0.nupkg.sha512",
+    "/Users/krishnendhuarun/.nuget/packages/fluentvalidation.dependencyinjectionextensions/11.5.1/fluentvalidation.dependencyinjectionextensions.11.5.1.nupkg.sha512",
     "/Users/krishnendhuarun/.nuget/packages/humanizer.core/2.14.1/humanizer.core.2.14.1.nupkg.sha512",
     "/Users/krishnendhuarun/.nuget/packages/mailkit/4.10.0/mailkit.4.10.0.nupkg.sha512",
     "/Users/krishnendhuarun/.nuget/packages/microsoft.aspnetcore.authentication.jwtbearer/8.0.13/microsoft.aspnetcore.authentication.jwtbearer.8.0.13.nupkg.sha512",

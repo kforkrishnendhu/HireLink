@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("HireLink.Models")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3f468dbee93a53bbe32ff0bc86f0937b53d396a5")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+cddfd4d45615db9840360899b1fd29ed9e87bba1")]
 [assembly: System.Reflection.AssemblyProductAttribute("HireLink.Models")]
 [assembly: System.Reflection.AssemblyTitleAttribute("HireLink.Models")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

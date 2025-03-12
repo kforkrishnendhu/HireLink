@@ -1,6 +1,4 @@
-﻿using System;
-using HireLink.Models.DTO;
-
+﻿
 namespace HireLinkAPI.Services
 {
 	public interface IAuthService
