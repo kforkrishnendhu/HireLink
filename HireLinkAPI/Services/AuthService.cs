@@ -136,7 +136,7 @@
                 PasswordHash = _passwordHasher.HashPassword(null!, userRegisterDto.Password),
                 Role = userRegisterDto.Role
             };
-            await _userRepository.AddUserAsync(user);
+            await _userRepository.AddAsync(user);
 
             // Remove outdated cache
             _cache.Remove("AllUsers");
