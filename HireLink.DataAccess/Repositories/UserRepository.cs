@@ -3,7 +3,7 @@ namespace HireLink.DataAccess.Repositories
 {
     public class UserRepository : Repository<User>, IUserRepository
     {
-        private readonly ApplicationDbContext _context;
+        //private readonly ApplicationDbContext _context;
         private readonly IMemoryCache _cache;
         private readonly ILogger<UserRepository> _logger;
 

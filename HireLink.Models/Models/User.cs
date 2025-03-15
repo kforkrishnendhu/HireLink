@@ -25,7 +25,10 @@ namespace HireLink.Models.Models
 
         public string? OtpCode { get; set; }     
         public DateTime? OtpExpiry { get; set; } 
-        public bool IsVerified { get; set; } = false; 
+        public bool IsVerified { get; set; } = false;
+
+        public string? RefreshToken { get; set; }
+        public DateTime? RefreshTokenExpiry { get; set; }
     }
 }
 

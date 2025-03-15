@@ -28,7 +28,7 @@
             existingUser.FullName = updatedUser.FullName;
             existingUser.Email = updatedUser.Email;
 
-            await _userRepository.UpdateUserAsync(existingUser);
+            await _userRepository.UpdateAsync(existingUser);
             return true;
         }
 
@@ -37,7 +37,7 @@
             var jobSeeker = await _userRepository.GetJobSeekerByIdAsync(id);
             if (jobSeeker == null) return false;
 
-            await _userRepository.DeleteUserAsync(jobSeeker);
+            await _userRepository.DeleteAsync(jobSeeker);
             return true;
         }
 
@@ -60,7 +60,7 @@
             existingUser.FullName = updatedUser.FullName;
             existingUser.Email = updatedUser.Email;
 
-            await _userRepository.UpdateUserAsync(existingUser);
+            await _userRepository.UpdateAsync(existingUser);
             return true;
         }
 
@@ -69,7 +69,7 @@
             var company = await _userRepository.GetCompanyByIdAsync(id);
             if (company == null) return false;
 
-            await _userRepository.DeleteUserAsync(company);
+            await _userRepository.DeleteAsync(company);
             return true;
         }
     }

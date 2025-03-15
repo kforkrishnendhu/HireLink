@@ -1,0 +1,31 @@
+2025-03-15 13:47:31.419 +05:30 [INF] Executed DbCommand (19ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2025-03-15 13:47:31.747 +05:30 [INF] Executed DbCommand (22ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OB2025-03-15 13:47:31.747 +05:30 [INF] 2025-03-15 13:47:31.751 +05:30 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2025-03-15 13:47:31.789 +05:30 [INF] Executed DbCommand (5ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJ2025-03-15 13:47:31.789 +05:30 [INF]2025-03-15 13:47:31.817 +05:30 [INF] Executed DbCommand (19ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [M2025-03-15 13:47:31.817 +05:30 [INF] Executed DbCommand (19ms) [Parameters=[], Comm2025-03-15 13:47:31.825 +05:30 [INF] Applying migration '20250314180024_refresh-token'.
+2025-03-15 13:47:31.916 +05:30 [INF] Executed DbCommand (61ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+ALTER TAB2025-03-15 13:47:31.916 +05:30 [INF] Executed DbCommand (61ms) [P2025-03-15 13:47:31.943 +05:30 [ERR] Failed executing DbCommand (26ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+A2025-03-15 13:47:31.943 +05:30 [ERR] Failed executing DbCommand (26ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+ALTER TABLE [Users] ADD [OtpCode] nvarchar(max) NULL;
+2025-03-15 13:48:23.819 +05:30 [INF] Executed DbCommand (16ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2025-03-15 13:48:23.858 +05:30 [INF] Executed DbCommand (12ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OB2025-03-15 13:48:23.858 +05:30 [INF] 2025-03-15 13:48:23.866 +05:30 [INF] Executed DbCommand (8ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2025-03-15 13:48:23.872 +05:30 [INF] Executed DbCommand (5ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJ2025-03-15 13:48:23.872 +05:30 [INF]2025-03-15 13:48:23.886 +05:30 [INF] Executed DbCommand (7ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [Mi2025-03-15 13:48:23.886 +05:30 [INF] Executed DbCommand (7ms) [Parameters=[], Comm2025-03-15 13:48:23.894 +05:30 [INF] Applying migration '20250314180024_refresh-token'.
+2025-03-15 13:48:23.943 +05:30 [INF] Executed DbCommand (27ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+ALTER TAB2025-03-15 13:48:23.943 +05:30 [INF] Executed DbCommand (27ms) [P2025-03-15 13:48:23.947 +05:30 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+ALTER TABL2025-03-15 13:48:23.947 +05:30 [INF] Execute2025-03-15 13:48:23.951 +05:30 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+ALTER TABL2025-03-15 13:48:23.951 +05:30 [INF] Execu2025-03-15 13:48:23.954 +05:30 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+ALTER TABL2025-03-15 13:48:23.954 +05:30 [INF] Executed DbC2025-03-15 13:48:23.959 +05:30 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+ALTER TABL2025-03-15 13:48:23.959 +05:30 [INF] Executed DbCom2025-03-15 13:48:23.967 +05:30 [INF] Executed DbCommand (8ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+INSERT INT2025-03-15 13:48:23.967 +05:30 [INF] Executed DbCommand (8ms) [Parameters=[], CommandType='"Text"', CommandTimeo2025-03-15 13:48:23.977 +05:30 [INF] Applying migration '20250314182637_refreshtokenNew'.
+2025-03-15 13:48:23.987 +05:30 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+INSERT INT2025-03-15 13:48:23.987 +05:30 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
+VALUES (N'20250314182637_refreshtokenNew', N'8.0.5');

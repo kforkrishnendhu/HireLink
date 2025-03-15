@@ -1,4 +1,6 @@
-﻿namespace HireLinkAPI.Services
+﻿using System.Security.Cryptography;
+
+namespace HireLinkAPI.Services
 {
 	public class AuthService : IAuthService
 	{
@@ -88,16 +90,50 @@
 
             // Generate token
             var token = GenerateJwtToken(user);
+            var accessToken = GenerateJwtToken(user);
+            var refreshToken = GenerateRefreshToken();
+
+            user.RefreshToken = refreshToken;
+            user.RefreshTokenExpiry = DateTime.UtcNow.AddDays(7);
+            await _userRepository.UpdateAsync(user);
+
 
             _logger.LogInformation("User {Email} logged in successfully", userLoginDto.Email);
             return new LoginResultDto
             {
                 Success = true,
                 Message = "Login successful.",
-                Token = token
+                Token = accessToken,
+                RefreshToken = refreshToken
             };
         }
 
+        public async Task<LoginResultDto> RefreshTokenAsync(string token, string refreshToken)
+        {
+            var principal = GetPrincipalFromExpiredToken(token);
+            if (principal == null)
+                return new LoginResultDto { Success = false, Message = "Invalid token." };
+
+            var email = principal.FindFirstValue(ClaimTypes.Email);
+            var user = await _userRepository.GetUserByEmailAsync(email);
+
+            if (user == null || user.RefreshToken != refreshToken || user.RefreshTokenExpiry < DateTime.UtcNow)
+                return new LoginResultDto { Success = false, Message = "Invalid or expired refresh token." };
+
+            var newAccessToken = GenerateJwtToken(user);
+            var newRefreshToken = GenerateRefreshToken();
+
+            user.RefreshToken = newRefreshToken;
+            user.RefreshTokenExpiry = DateTime.UtcNow.AddDays(7);
+            await _userRepository.UpdateAsync(user);
+
+            return new LoginResultDto
+            {
+                Success = true,
+                Token = newAccessToken,
+                RefreshToken = newRefreshToken
+            };
+        }
 
         private string GenerateJwtToken(User user)
         {
@@ -110,7 +146,7 @@
             new Claim(ClaimTypes.Email, user.Email!),
             new Claim(ClaimTypes.Role, user.Role ?? "JobSeeker"),
             new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())
-        };
+            };
 
             var token = new JwtSecurityToken(
                 issuer: jwtSettings["Issuer"],
@@ -121,6 +157,44 @@
             );
 
             return new JwtSecurityTokenHandler().WriteToken(token);
+        }
+
+        private string GenerateRefreshToken()
+        {
+            var randomNumber = new byte[32];
+            using (var rng = RandomNumberGenerator.Create())
+            {
+                rng.GetBytes(randomNumber);
+            }
+            return Convert.ToBase64String(randomNumber);
+        }
+
+        private ClaimsPrincipal GetPrincipalFromExpiredToken(string token)
+        {
+            var jwtSettings = _configuration.GetSection("JwtSettings");
+            var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSettings["Key"]!));
+
+            var tokenValidationParameters = new TokenValidationParameters
+            {
+                ValidateIssuer = true,
+                ValidateAudience = true,
+                ValidateIssuerSigningKey = true,
+                IssuerSigningKey = key,
+                ValidateLifetime = false,
+                ValidIssuer = jwtSettings["Issuer"],
+                ValidAudience = jwtSettings["Audience"]
+            };
+
+            var tokenHandler = new JwtSecurityTokenHandler();
+            var principal = tokenHandler.ValidateToken(token, tokenValidationParameters, out var securityToken);
+
+            if (securityToken is not JwtSecurityToken jwtSecurityToken ||
+                !jwtSecurityToken.Header.Alg.Equals(SecurityAlgorithms.HmacSha256, StringComparison.InvariantCultureIgnoreCase))
+            {
+                return null;
+            }
+
+            return principal;
         }
 
         public async Task<string> RegisterUserAsync(UserRegisterDto userRegisterDto)
@@ -136,7 +210,7 @@
                 PasswordHash = _passwordHasher.HashPassword(null!, userRegisterDto.Password),
                 Role = userRegisterDto.Role
             };
-            await _userRepository.AddUserAsync(user);
+            await _userRepository.AddAsync(user);
 
             // Remove outdated cache
             _cache.Remove("AllUsers");
@@ -154,7 +228,7 @@
             var otp = new Random().Next(100000, 999999).ToString();
             user.OtpCode = otp;
             user.OtpExpiry = DateTime.UtcNow.AddMinutes(5);
-            await _userRepository.UpdateUserAsync(user);
+            await _userRepository.UpdateAsync(user);
 
             await _emailService.SendEmailAsync(email, "Your OTP Code", $"Your OTP is: {otp}");
 
@@ -173,7 +247,7 @@
             user.OtpCode = newOtp;
             user.OtpExpiry = DateTime.Now.AddMinutes(5); // OTP valid for 5 minutes
 
-            await _userRepository.UpdateUserAsync(user);
+            await _userRepository.UpdateAsync(user);
 
             await _emailService.SendEmailAsync(email, "Your OTP Code", $"Your OTP is: {newOtp}");
 
@@ -194,7 +268,7 @@
             user.IsVerified = true;
             user.OtpCode = null;
             user.OtpExpiry = null;
-            await _userRepository.UpdateUserAsync(user);
+            await _userRepository.UpdateAsync(user);
 
             return new OtpResponseDto { Success = true, Message = "OTP verified successfully." };
         }
