@@ -54,15 +54,26 @@
             if (!result.Success)
                 return Unauthorized(new { message = result.Message });
 
-            return Ok(new { message = result.Message, token = result.Token });
+            return Ok(new { message = result.Message, accessToken = result.Token , refreshToken=result.RefreshToken});
         }
 
-        //[HttpPost("send-otp")]
-        //public async Task<IActionResult> SendOtp([FromBody] OtpRequestDto request)
-        //{
-        //    var result = await _authService.GenerateAndSendOtpAsync(request.Email);
-        //    return Ok(result);
-        //}
+        [HttpPost("refresh-token")]
+        public async Task<IActionResult> RefreshToken([FromBody] RefreshTokenRequestDTO refreshTokenRequestDTO)
+        {
+            if (refreshTokenRequestDTO == null || string.IsNullOrEmpty(refreshTokenRequestDTO.RefreshToken))
+            {
+                return BadRequest(new { message = "Invalid refresh token request." });
+            }
+
+            var tokenResponse = await _authService.RefreshTokenAsync(refreshTokenRequestDTO.RefreshToken);
+
+            if (tokenResponse == null)
+            {
+                return Unauthorized(new { message = "Invalid or expired refresh token." });
+            }
+
+            return Ok(tokenResponse);
+        }
 
         [HttpPost("verify-otp")]
         public async Task<IActionResult> VerifyOtp([FromBody] OtpVerificationDto request)

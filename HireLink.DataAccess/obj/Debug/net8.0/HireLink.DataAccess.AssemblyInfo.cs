@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("HireLink.DataAccess")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f21687b0f6e9ca944dfaf5fc2ed6d47544358900")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+461589cadb743f2d482b5473f83a64dc6899b720")]
 [assembly: System.Reflection.AssemblyProductAttribute("HireLink.DataAccess")]
 [assembly: System.Reflection.AssemblyTitleAttribute("HireLink.DataAccess")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

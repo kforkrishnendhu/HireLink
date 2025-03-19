@@ -108,23 +108,19 @@ namespace HireLinkAPI.Services
             };
         }
 
-        public async Task<LoginResultDto> RefreshTokenAsync(string token, string refreshToken)
+        public async Task<LoginResultDto> RefreshTokenAsync(string refreshToken)
         {
-            var principal = GetPrincipalFromExpiredToken(token);
-            if (principal == null)
-                return new LoginResultDto { Success = false, Message = "Invalid token." };
-
-            var email = principal.FindFirstValue(ClaimTypes.Email);
-            var user = await _userRepository.GetUserByEmailAsync(email);
+            var user = await _userRepository.GetUserByRefreshTokenAsync(refreshToken);
 
             if (user == null || user.RefreshToken != refreshToken || user.RefreshTokenExpiry < DateTime.UtcNow)
+            {
                 return new LoginResultDto { Success = false, Message = "Invalid or expired refresh token." };
-
+            }
             var newAccessToken = GenerateJwtToken(user);
             var newRefreshToken = GenerateRefreshToken();
 
             user.RefreshToken = newRefreshToken;
-            user.RefreshTokenExpiry = DateTime.UtcNow.AddDays(7);
+            user.RefreshTokenExpiry = DateTime.UtcNow.AddSeconds(30);
             await _userRepository.UpdateAsync(user);
 
             return new LoginResultDto
@@ -152,7 +148,8 @@ namespace HireLinkAPI.Services
                 issuer: jwtSettings["Issuer"],
                 audience: jwtSettings["Audience"],
                 claims: claims,
-                expires: DateTime.Now.AddMinutes(Convert.ToDouble(jwtSettings["ExpiryMinutes"] ?? "60")),
+                expires:DateTime.Now.AddSeconds(30),
+                //expires: DateTime.Now.AddMinutes(Convert.ToDouble(jwtSettings["ExpiryMinutes"] ?? "60")),
                 signingCredentials: new SigningCredentials(key, SecurityAlgorithms.HmacSha256)
             );
 
@@ -169,33 +166,33 @@ namespace HireLinkAPI.Services
             return Convert.ToBase64String(randomNumber);
         }
 
-        private ClaimsPrincipal GetPrincipalFromExpiredToken(string token)
-        {
-            var jwtSettings = _configuration.GetSection("JwtSettings");
-            var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSettings["Key"]!));
+        //private ClaimsPrincipal GetPrincipalFromExpiredToken(string token)
+        //{
+        //    var jwtSettings = _configuration.GetSection("JwtSettings");
+        //    var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSettings["Key"]!));
 
-            var tokenValidationParameters = new TokenValidationParameters
-            {
-                ValidateIssuer = true,
-                ValidateAudience = true,
-                ValidateIssuerSigningKey = true,
-                IssuerSigningKey = key,
-                ValidateLifetime = false,
-                ValidIssuer = jwtSettings["Issuer"],
-                ValidAudience = jwtSettings["Audience"]
-            };
+        //    var tokenValidationParameters = new TokenValidationParameters
+        //    {
+        //        ValidateIssuer = true,
+        //        ValidateAudience = true,
+        //        ValidateIssuerSigningKey = true,
+        //        IssuerSigningKey = key,
+        //        ValidateLifetime = false,
+        //        ValidIssuer = jwtSettings["Issuer"],
+        //        ValidAudience = jwtSettings["Audience"]
+        //    };
 
-            var tokenHandler = new JwtSecurityTokenHandler();
-            var principal = tokenHandler.ValidateToken(token, tokenValidationParameters, out var securityToken);
+        //    var tokenHandler = new JwtSecurityTokenHandler();
+        //    var principal = tokenHandler.ValidateToken(token, tokenValidationParameters, out var securityToken);
 
-            if (securityToken is not JwtSecurityToken jwtSecurityToken ||
-                !jwtSecurityToken.Header.Alg.Equals(SecurityAlgorithms.HmacSha256, StringComparison.InvariantCultureIgnoreCase))
-            {
-                return null;
-            }
+        //    if (securityToken is not JwtSecurityToken jwtSecurityToken ||
+        //        !jwtSecurityToken.Header.Alg.Equals(SecurityAlgorithms.HmacSha256, StringComparison.InvariantCultureIgnoreCase))
+        //    {
+        //        return null;
+        //    }
 
-            return principal;
-        }
+        //    return principal;
+        //}
 
         public async Task<string> RegisterUserAsync(UserRegisterDto userRegisterDto)
         {

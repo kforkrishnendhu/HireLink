@@ -8,7 +8,7 @@ namespace HireLinkAPI.Services
         Task<OtpResponseDto> GenerateAndSendOtpAsync(string email);
         Task<OtpResponseDto> VerifyOtpAsync(string email, string otp);
         Task<OtpResponseDto> ResendOtpAsync(string email);
-
+        Task<LoginResultDto> RefreshTokenAsync(string refreshToken);
     }
 } 
 

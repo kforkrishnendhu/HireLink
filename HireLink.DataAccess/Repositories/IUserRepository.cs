@@ -14,5 +14,6 @@
         // Company Management
         Task<IEnumerable<CompanyDto>> GetAllCompaniesAsync();
         Task<User?> GetCompanyByIdAsync(int id);
+        Task<User?> GetUserByRefreshTokenAsync(string refreshToken);
     }
 }
