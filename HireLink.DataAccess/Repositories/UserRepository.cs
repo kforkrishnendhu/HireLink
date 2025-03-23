@@ -1,4 +1,6 @@
 ﻿
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Database;
+
 namespace HireLink.DataAccess.Repositories
 {
     public class UserRepository : Repository<User>, IUserRepository
@@ -46,17 +48,35 @@ namespace HireLink.DataAccess.Repositories
         }
 
         // Job Seeker Management
-        public async Task<IEnumerable<JobSeekerDto>> GetAllJobSeekersAsync()
+        public async Task<PaginatedResult<JobSeekerDto>> GetAllJobSeekersAsync(int page, int pageSize, string? search)
         {
-            return await _context.Users
-                .Where(u => u.Role == "JobSeeker")
-                .Select(u => new JobSeekerDto
-                    {
-                        UserId = u.UserId,
-                        FullName = u.FullName,
-                        Email = u.Email
-                    })
-                    .ToListAsync();
+            var query = _context.Users
+        .Where(u => u.Role == "JobSeeker" &&
+               (string.IsNullOrEmpty(search) || u.FullName.Contains(search)))
+        .Select(u => new JobSeekerDto
+        {
+            UserId = u.UserId,
+            FullName = u.FullName,
+            Email = u.Email
+        });
+
+            // Get total count before pagination
+            int totalCount = await query.CountAsync();
+
+            // Apply pagination
+            var jobSeekers = await query
+                .OrderBy(u => u.UserId) // Adjust sorting if needed
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .ToListAsync();
+
+            // Return paginated response
+            return new PaginatedResult<JobSeekerDto>
+            {
+                Users = jobSeekers,
+                TotalCount = totalCount
+            };
+          
         }
 
         public async Task<User?> GetJobSeekerByIdAsync(int id)
@@ -64,18 +84,37 @@ namespace HireLink.DataAccess.Repositories
             return await _context.Users.FirstOrDefaultAsync(u => u.UserId == id && u.Role == "JobSeeker");
         }
 
+
         // Company Management
-        public async Task<IEnumerable<CompanyDto>> GetAllCompaniesAsync()
+        public async Task<PaginatedResult<CompanyDto>> GetAllCompaniesAsync(int page, int pageSize, string? search)
         {
-            return await _context.Users
-                .Where(u => u.Role == "Company")
-                .Select(u => new CompanyDto
-                {
-                    UserId = u.UserId,
-                    FullName = u.FullName,
-                    Email = u.Email
-                })
-                    .ToListAsync();
+            var query = _context.Users
+        .Where(u => u.Role == "Company" &&
+               (string.IsNullOrEmpty(search) || u.FullName.Contains(search)))
+        .Select(u => new CompanyDto
+        {
+            UserId = u.UserId,
+            FullName = u.FullName,
+            Email = u.Email
+        });
+
+            // Get total count before pagination
+            int totalCount = await query.CountAsync();
+
+            // Apply pagination
+            var companies = await query
+                .OrderBy(u => u.UserId) // Adjust sorting if needed
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .ToListAsync();
+
+            // Return paginated response
+            return new PaginatedResult<CompanyDto>
+            {
+                Users = companies,
+                TotalCount = totalCount
+            };
+
         }
 
         public async Task<User?> GetCompanyByIdAsync(int id)

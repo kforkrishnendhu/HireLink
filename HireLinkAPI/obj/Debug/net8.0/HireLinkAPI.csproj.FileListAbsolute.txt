@@ -191,3 +191,5 @@
 /Users/krishnendhuarun/BroCamp/BCR04/Week23/HireLinkAPI/HireLinkAPI/obj/Debug/net8.0/HireLinkAPI.pdb
 /Users/krishnendhuarun/BroCamp/BCR04/Week23/HireLinkAPI/HireLinkAPI/obj/Debug/net8.0/HireLinkAPI.genruntimeconfig.cache
 /Users/krishnendhuarun/BroCamp/BCR04/Week23/HireLinkAPI/HireLinkAPI/obj/Debug/net8.0/ref/HireLinkAPI.dll
+/Users/krishnendhuarun/BroCamp/BCR04/Week23/HireLinkAPI/HireLinkAPI/bin/Debug/net8.0/AutoMapper.dll
+/Users/krishnendhuarun/BroCamp/BCR04/Week23/HireLinkAPI/HireLinkAPI/bin/Debug/net8.0/AutoMapper.Extensions.Microsoft.DependencyInjection.dll

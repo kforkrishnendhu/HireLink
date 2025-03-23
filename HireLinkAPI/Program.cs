@@ -4,6 +4,8 @@
 //    krish@123
 
 
+using HireLink.Models.Mapper;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -14,7 +16,7 @@ builder.Services.AddCors(options =>
     options.AddPolicy(corsPolicy,
         policy =>
         {
-            policy.WithOrigins("http://localhost:62381") 
+            policy.WithOrigins("http://localhost:55841") 
                   .AllowAnyHeader()
                   .AllowAnyMethod();
         });
@@ -43,6 +45,8 @@ builder.Services.AddValidatorsFromAssembly(Assembly.GetExecutingAssembly());
 // Register DTO Validator manually (optional)
 builder.Services.AddScoped<IValidator<UserLoginDto>, UserLoginDtoValidator>();
 builder.Services.AddScoped<IValidator<UserRegisterDto>, UserRegisterDtoValidator>();
+
+builder.Services.AddAutoMapper(typeof(AutoMapperProfile));
 
 
 

@@ -12,10 +12,19 @@
         }
 
         [HttpGet("jobseekers")]
-        public async Task<IActionResult> GetAllJobSeekers()
+        public async Task<IActionResult> GetAllJobSeekers([FromQuery] int page, [FromQuery] int pageSize, [FromQuery] string? search = null)
         {
-            var jobSeekers = await _adminService.GetAllJobSeekersAsync();
-            return Ok(new { success = true, data = jobSeekers });
+            var result = await _adminService.GetAllJobSeekersAsync(page, pageSize, search);
+            return Ok(new
+            {
+                success = true,
+                data = new
+                {
+                    jobSeekers = result.Users,
+                    totalCount = result.TotalCount
+                }
+            });
+
         }
 
         [HttpGet("jobseekers/{id}")]
@@ -29,7 +38,7 @@
         }
 
         [HttpPut("update-jobseekers/{id}")]
-        public async Task<IActionResult> UpdateJobSeeker(int id, [FromBody] User updatedUser)
+        public async Task<IActionResult> UpdateJobSeeker(int id, [FromBody] JobSeekerDto updatedUser)
         {
             var isUpdated = await _adminService.UpdateJobSeekerAsync(id, updatedUser);
             if (!isUpdated)
@@ -49,10 +58,18 @@
         }
 
         [HttpGet("companies")]
-        public async Task<IActionResult> GetAllCompanies()
+        public async Task<IActionResult> GetAllCompanies([FromQuery] int page , [FromQuery] int pageSize, [FromQuery] string? search = null)
         {
-            var companies = await _adminService.GetAllCompaniesAsync();
-            return Ok(new { success = true, data = companies });
+            var result = await _adminService.GetAllCompaniesAsync(page, pageSize, search);
+            return Ok(new
+            {
+                success = true,
+                data = new
+                {
+                    companies = result.Users,
+                    totalCount = result.TotalCount
+                }
+            });
         }
 
         [HttpDelete("delete-company/{id}")]

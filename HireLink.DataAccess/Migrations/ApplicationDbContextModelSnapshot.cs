@@ -78,6 +78,52 @@ namespace HireLink.DataAccess.Migrations
                     b.HasKey("UserId");
 
                     b.ToTable("Users");
+
+                    b.HasData(
+                        new
+                        {
+                            UserId = 1,
+                            CreatedAt = new DateTime(2025, 3, 23, 17, 6, 13, 106, DateTimeKind.Utc).AddTicks(3500),
+                            Email = "johndoe@example.com",
+                            FullName = "John Doe",
+                            IsVerified = false,
+                            PasswordHash = "",
+                            Role = "JobSeeker",
+                            Status = "Active"
+                        },
+                        new
+                        {
+                            UserId = 2,
+                            CreatedAt = new DateTime(2025, 3, 23, 17, 6, 13, 106, DateTimeKind.Utc).AddTicks(3500),
+                            Email = "janesmith@example.com",
+                            FullName = "Jane Smith",
+                            IsVerified = false,
+                            PasswordHash = "",
+                            Role = "JobSeeker",
+                            Status = "Active"
+                        },
+                        new
+                        {
+                            UserId = 3,
+                            CreatedAt = new DateTime(2025, 3, 23, 17, 6, 13, 106, DateTimeKind.Utc).AddTicks(3500),
+                            Email = "alice@example.com",
+                            FullName = "Alice Johnson",
+                            IsVerified = false,
+                            PasswordHash = "",
+                            Role = "JobSeeker",
+                            Status = "Active"
+                        },
+                        new
+                        {
+                            UserId = 4,
+                            CreatedAt = new DateTime(2025, 3, 23, 17, 6, 13, 106, DateTimeKind.Utc).AddTicks(3500),
+                            Email = "bob@example.com",
+                            FullName = "Bob Williams",
+                            IsVerified = false,
+                            PasswordHash = "",
+                            Role = "JobSeeker",
+                            Status = "Active"
+                        });
                 });
 #pragma warning restore 612, 618
         }

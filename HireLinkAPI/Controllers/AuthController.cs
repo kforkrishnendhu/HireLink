@@ -51,6 +51,10 @@
             }
 
             var result = await _authService.LoginUserAsync(userLoginDto);
+
+            if (result == null)
+                return Unauthorized(new { message = "Invalid credentials." });
+
             if (!result.Success)
                 return Unauthorized(new { message = result.Message });
 

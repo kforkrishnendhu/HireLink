@@ -22,6 +22,7 @@ global using Microsoft.Extensions.Caching.Distributed;
 global using Newtonsoft.Json;
 global using MailKit.Net.Smtp;
 global using MimeKit;
+global using AutoMapper;
 
 
 // Your project-specific namespaces

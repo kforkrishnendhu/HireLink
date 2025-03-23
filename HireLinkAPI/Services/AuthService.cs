@@ -10,13 +10,15 @@ namespace HireLinkAPI.Services
         private readonly IEmailService _emailService;
         private readonly ILogger<AuthService> _logger;
         private readonly IDistributedCache _cache;
+        private readonly IMapper _mapper; // Add AutoMapper
 
         public AuthService(IUserRepository userRepository,
             IPasswordHasher<User> passwordHasher,
             IConfiguration configuration,
             IEmailService emailService,
             ILogger<AuthService> logger,
-            IDistributedCache cache)
+            IDistributedCache cache,
+            IMapper mapper)
 		{
 			_userRepository = userRepository;
             _passwordHasher = passwordHasher;
@@ -24,6 +26,7 @@ namespace HireLinkAPI.Services
             _emailService = emailService;
             _logger = logger;
             _cache = cache;
+            _mapper = mapper;
         }
 
         public async Task<LoginResultDto> LoginUserAsync(UserLoginDto userLoginDto)
@@ -97,15 +100,25 @@ namespace HireLinkAPI.Services
             user.RefreshTokenExpiry = DateTime.UtcNow.AddDays(7);
             await _userRepository.UpdateAsync(user);
 
-
             _logger.LogInformation("User {Email} logged in successfully", userLoginDto.Email);
-            return new LoginResultDto
-            {
-                Success = true,
-                Message = "Login successful.",
-                Token = accessToken,
-                RefreshToken = refreshToken
-            };
+
+            // Use AutoMapper to map User to LoginResultDto
+            var loginResult = _mapper.Map<LoginResultDto>(user);
+            loginResult.Success = true;
+            loginResult.Message = "Login successful.";
+            loginResult.Token = accessToken;
+            loginResult.RefreshToken = refreshToken;
+
+            return loginResult;
+
+            ////Without AutoMapper
+            //return new LoginResultDto
+            //{
+            //    Success = true,
+            //    Message = "Login successful.",
+            //    Token = accessToken,
+            //    RefreshToken = refreshToken
+            //};
         }
 
         public async Task<LoginResultDto> RefreshTokenAsync(string refreshToken)
@@ -120,7 +133,7 @@ namespace HireLinkAPI.Services
             var newRefreshToken = GenerateRefreshToken();
 
             user.RefreshToken = newRefreshToken;
-            user.RefreshTokenExpiry = DateTime.UtcNow.AddSeconds(30);
+            user.RefreshTokenExpiry = DateTime.UtcNow.AddDays(7);
             await _userRepository.UpdateAsync(user);
 
             return new LoginResultDto
@@ -148,8 +161,7 @@ namespace HireLinkAPI.Services
                 issuer: jwtSettings["Issuer"],
                 audience: jwtSettings["Audience"],
                 claims: claims,
-                expires:DateTime.Now.AddSeconds(30),
-                //expires: DateTime.Now.AddMinutes(Convert.ToDouble(jwtSettings["ExpiryMinutes"] ?? "60")),
+                expires: DateTime.Now.AddMinutes(Convert.ToDouble(jwtSettings["ExpiryMinutes"] ?? "60")),
                 signingCredentials: new SigningCredentials(key, SecurityAlgorithms.HmacSha256)
             );
 
