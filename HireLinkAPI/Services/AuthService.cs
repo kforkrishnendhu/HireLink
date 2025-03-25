@@ -92,7 +92,7 @@ namespace HireLinkAPI.Services
             }
 
             // Generate token
-            var token = GenerateJwtToken(user);
+            //var token = GenerateJwtToken(user);
             var accessToken = GenerateJwtToken(user);
             var refreshToken = GenerateRefreshToken();
 
@@ -226,6 +226,124 @@ namespace HireLinkAPI.Services
 
             return "User registered successfully.";
         }
+
+        public async Task<bool> SendPasswordResetEmailAsync(string email)
+        {
+            var user = await _userRepository.GetUserByEmailAsync(email);
+            if (user == null) return false; // User not found
+
+            // Generate Token
+            var token = GenerateResetToken(user.UserId);
+
+            // Store Token in Database
+            user.PasswordResetToken = token;
+            user.ResetTokenExpiry = DateTime.UtcNow.AddHours(1); // Token expires in 1 hour
+            await _userRepository.UpdateAsync(user);
+
+            // Construct Reset Link
+            var frontendUrl = _configuration["FrontendUrl"]; // Example: "https://yourapp.com"
+            var resetLink = $"{frontendUrl}/reset-password?token={token}";
+
+            // Send Email
+            var subject = "Password Reset Request";
+            var body = $"Click the link to reset your password: <a href='{resetLink}'>Reset Password</a>";
+            await _emailService.SendEmailAsync(user.Email, subject, body);
+
+            return true;
+        }
+
+        private string GenerateResetToken(int userId)
+        {
+            var key = Encoding.UTF8.GetBytes(_configuration["JwtSettings:Key"]!);
+            var tokenHandler = new JwtSecurityTokenHandler();
+            var tokenDescriptor = new SecurityTokenDescriptor
+            {
+                Subject = new ClaimsIdentity(new[] { new Claim("userId", userId.ToString()) }),
+                Expires = DateTime.UtcNow.AddHours(1), // 1-hour expiry
+                SigningCredentials = new SigningCredentials(new SymmetricSecurityKey(key), SecurityAlgorithms.HmacSha256Signature)
+            };
+
+            var token = tokenHandler.CreateToken(tokenDescriptor);
+            return tokenHandler.WriteToken(token);
+        }
+
+        public async Task<bool> VerifyResetTokenAsync(string token)
+        {
+            var tokenHandler = new JwtSecurityTokenHandler();
+            var key = Encoding.UTF8.GetBytes(_configuration["JwtSettings:Key"]!);
+
+            try
+            {
+                var parameters = new TokenValidationParameters
+                {
+                    ValidateIssuer = false,
+                    ValidateAudience = false,
+                    ValidateIssuerSigningKey = true,
+                    IssuerSigningKey = new SymmetricSecurityKey(key),
+                    ValidateLifetime = true
+                };
+
+                var principal = tokenHandler.ValidateToken(token, parameters, out var validatedToken);
+                var userIdClaim = principal.FindFirst("userId");
+
+                if (userIdClaim == null)
+                    return false;
+
+                var userId = int.Parse(userIdClaim.Value);
+                var user = await _userRepository.GetUserByIdAsync(userId);
+
+                if (user == null || user.PasswordResetToken != token || user.ResetTokenExpiry < DateTime.UtcNow)
+                    return false;
+
+                return true;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        public async Task<bool> ResetPasswordAsync(string token, string newPassword)
+        {
+            var tokenHandler = new JwtSecurityTokenHandler();
+            var key = Encoding.UTF8.GetBytes(_configuration["JwtSettings:Key"]!);
+
+            try
+            {
+                var parameters = new TokenValidationParameters
+                {
+                    ValidateIssuer = false,
+                    ValidateAudience = false,
+                    ValidateIssuerSigningKey = true,
+                    IssuerSigningKey = new SymmetricSecurityKey(key),
+                    ValidateLifetime = true
+                };
+
+                var principal = tokenHandler.ValidateToken(token, parameters, out var validatedToken);
+                var userIdClaim = principal.FindFirst("userId");
+
+                if (userIdClaim == null)
+                    return false;
+
+                var userId = int.Parse(userIdClaim.Value);
+                var user = await _userRepository.GetUserByIdAsync(userId);
+
+                if (user == null || user.PasswordResetToken != token || user.ResetTokenExpiry < DateTime.UtcNow)
+                    return false;
+
+                user.PasswordHash = _passwordHasher.HashPassword(user, newPassword);
+                user.PasswordResetToken = null;
+                user.ResetTokenExpiry = null;
+                await _userRepository.UpdateAsync(user);
+
+                return true;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
 
         public async Task<OtpResponseDto> GenerateAndSendOtpAsync(string email)
         {

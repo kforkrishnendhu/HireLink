@@ -37,6 +37,27 @@ namespace HireLink.DataAccess.Repositories
             return user;
         }
 
+        public async Task<User?> GetUserByIdAsync(int id)
+        {
+            string cacheKey = $"User_{id}";
+            if (!_cache.TryGetValue(cacheKey, out User? user))
+            {
+                _logger.LogInformation("Fetching user from DB: {UserId}", id);
+                user = await _context.Users.FirstOrDefaultAsync(u => u.UserId == id);
+
+                if (user != null)
+                {
+                    _cache.Set(cacheKey, user, TimeSpan.FromMinutes(10)); // Cache for 10 minutes
+                }
+            }
+            else
+            {
+                _logger.LogInformation("User fetched from cache: {UserId}", id);
+            }
+
+            return user;
+        }
+
         public async Task<User?> GetUserByRefreshTokenAsync(string refreshToken)
         {
             return await _context.Users.FirstOrDefaultAsync(u => u.RefreshToken == refreshToken);
@@ -44,7 +65,7 @@ namespace HireLink.DataAccess.Repositories
 
         public async Task<bool> UserExistsAsync(string email)
         {
-            return await _context.Users.AnyAsync(u => u.Email == email);
+            return await _context.Users.AnyAsync(u => u.Email == email && u.Role=="Company");
         }
 
         // Job Seeker Management

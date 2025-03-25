@@ -23,7 +23,7 @@ global using Newtonsoft.Json;
 global using MailKit.Net.Smtp;
 global using MimeKit;
 global using AutoMapper;
-
+global using Microsoft.AspNetCore.Identity.Data;
 
 // Your project-specific namespaces
 global using HireLinkAPI.Services;

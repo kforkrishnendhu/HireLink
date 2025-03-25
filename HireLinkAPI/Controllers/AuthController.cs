@@ -1,4 +1,6 @@
-﻿namespace HireLinkAPI.Controllers
+﻿
+
+namespace HireLinkAPI.Controllers
 {
     [Route("api/[controller]")]
     public class AuthController : Controller
@@ -77,6 +79,32 @@
             }
 
             return Ok(tokenResponse);
+        }
+
+        [HttpPost("forgot-password")]
+        public async Task<IActionResult> ForgotPassword([FromBody] ForgotPasswordRequest request)
+        {
+            var result = await _authService.SendPasswordResetEmailAsync(request.Email);
+            if (!result) return BadRequest(new { message = "User not found" });
+
+            return Ok(new { message = "Password reset email sent successfully" });
+        }
+
+        [HttpGet("verify-reset-token")]
+        public async Task<IActionResult> VerifyResetToken([FromQuery] VerifyResetTokenDto request)
+        {
+            var isValid = await _authService.VerifyResetTokenAsync(request.Token);
+            
+
+            return Ok(isValid);
+        }
+
+        [HttpPost("reset-password")]
+        public async Task<IActionResult> ResetPassword([FromBody] ResetPasswordDto request)
+        {
+            var resetSuccess = await _authService.ResetPasswordAsync(request.Token, request.NewPassword);
+            
+            return Ok(resetSuccess);
         }
 
         [HttpPost("verify-otp")]

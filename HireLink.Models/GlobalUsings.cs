@@ -23,6 +23,8 @@ global using Newtonsoft.Json;
 global using MailKit.Net.Smtp;
 global using MimeKit;
 global using AutoMapper;
+global using System.ComponentModel.DataAnnotations.Schema;
+
 
 
 // Your project-specific namespaces

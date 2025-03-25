@@ -55,10 +55,16 @@ namespace HireLink.DataAccess.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("PasswordResetToken")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("RefreshToken")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime?>("RefreshTokenExpiry")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("ResetTokenExpiry")
                         .HasColumnType("datetime2");
 
                     b.Property<string>("Role")
@@ -83,7 +89,7 @@ namespace HireLink.DataAccess.Migrations
                         new
                         {
                             UserId = 1,
-                            CreatedAt = new DateTime(2025, 3, 23, 17, 6, 13, 106, DateTimeKind.Utc).AddTicks(3500),
+                            CreatedAt = new DateTime(2025, 3, 23, 19, 19, 47, 880, DateTimeKind.Utc).AddTicks(9700),
                             Email = "johndoe@example.com",
                             FullName = "John Doe",
                             IsVerified = false,
@@ -94,7 +100,7 @@ namespace HireLink.DataAccess.Migrations
                         new
                         {
                             UserId = 2,
-                            CreatedAt = new DateTime(2025, 3, 23, 17, 6, 13, 106, DateTimeKind.Utc).AddTicks(3500),
+                            CreatedAt = new DateTime(2025, 3, 23, 19, 19, 47, 880, DateTimeKind.Utc).AddTicks(9710),
                             Email = "janesmith@example.com",
                             FullName = "Jane Smith",
                             IsVerified = false,
@@ -105,7 +111,7 @@ namespace HireLink.DataAccess.Migrations
                         new
                         {
                             UserId = 3,
-                            CreatedAt = new DateTime(2025, 3, 23, 17, 6, 13, 106, DateTimeKind.Utc).AddTicks(3500),
+                            CreatedAt = new DateTime(2025, 3, 23, 19, 19, 47, 880, DateTimeKind.Utc).AddTicks(9710),
                             Email = "alice@example.com",
                             FullName = "Alice Johnson",
                             IsVerified = false,
@@ -116,7 +122,7 @@ namespace HireLink.DataAccess.Migrations
                         new
                         {
                             UserId = 4,
-                            CreatedAt = new DateTime(2025, 3, 23, 17, 6, 13, 106, DateTimeKind.Utc).AddTicks(3500),
+                            CreatedAt = new DateTime(2025, 3, 23, 19, 19, 47, 880, DateTimeKind.Utc).AddTicks(9710),
                             Email = "bob@example.com",
                             FullName = "Bob Williams",
                             IsVerified = false,

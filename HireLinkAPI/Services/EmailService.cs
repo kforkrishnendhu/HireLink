@@ -18,7 +18,7 @@
             email.To.Add(new MailboxAddress("", to));
             email.Subject = subject;
 
-            email.Body = new TextPart("plain") { Text = body };
+            email.Body = new TextPart("html") { Text = body };
 
             using var smtp = new SmtpClient();
             await smtp.ConnectAsync(emailSettings["SmtpServer"], int.Parse(emailSettings["Port"]!), MailKit.Security.SecureSocketOptions.StartTls);

@@ -7,6 +7,7 @@ namespace HireLink.DataAccess.Repositories
         //here in this repository We add only custom methods specific to User (like GetUserByEmailAsync).
 
         Task<User?> GetUserByEmailAsync(string email);
+        Task<User?> GetUserByIdAsync(int id);
         Task<bool> UserExistsAsync(string email);
 
         // Job Seeker Management
