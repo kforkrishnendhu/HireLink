@@ -18,7 +18,7 @@
 
             return new PaginatedResult<JobSeekerDto>
             {
-                Users = _mapper.Map<List<JobSeekerDto>>(paginatedJobSeekers.Users),
+                Items = _mapper.Map<List<JobSeekerDto>>(paginatedJobSeekers.Items),
                 TotalCount = paginatedJobSeekers.TotalCount
             };
 
@@ -58,7 +58,7 @@
 
             return new PaginatedResult<CompanyDto>
             {
-                Users = _mapper.Map<List<CompanyDto>>(paginatedCompanies.Users),
+                Items = _mapper.Map<List<CompanyDto>>(paginatedCompanies.Items),
                 TotalCount = paginatedCompanies.TotalCount
             };
         }

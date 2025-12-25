@@ -34,7 +34,7 @@ namespace HireLinkAPI.Controllers
             if (result == "User already exists..")
                 return BadRequest(new { success = false, message = "User already exists.." });
 
-            // Call OTP Generation & Sending after successful registration
+            Console.WriteLine("Send Otp");
             var otpSent = await _authService.GenerateAndSendOtpAsync(userRegisterDto.Email);
             if (!otpSent.Success)
                 return BadRequest(new { success = false, message = "Failed to send OTP. Please try again." });

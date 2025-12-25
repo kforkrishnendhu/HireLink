@@ -24,6 +24,13 @@ global using MailKit.Net.Smtp;
 global using MimeKit;
 global using AutoMapper;
 global using Microsoft.AspNetCore.Identity.Data;
+global using CloudinaryDotNet;
+global using CloudinaryDotNet.Actions;
+global using Microsoft.Extensions.Options;
+
+global using HireLink.Models.Mapper;
+global using HireLink.Utilities.Helper;
+
 
 // Your project-specific namespaces
 global using HireLinkAPI.Services;

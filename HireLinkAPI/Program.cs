@@ -105,6 +105,8 @@ builder.Services.AddSwaggerGen(c =>
             new string[] {}
         }
     });
+    // Enable File Upload Support in Swagger
+    c.OperationFilter<FileUploadOperationFilter>();
 });
 
 
@@ -128,17 +130,29 @@ builder.Services.AddStackExchangeRedisCache(options =>
 
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+
 
 builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>)); // Register Generic Repository
 builder.Services.AddScoped<IUserRepository, UserRepository>(); // Register UserRepository
+builder.Services.AddScoped<ICompanyRepository, CompanyRepository>();
+builder.Services.AddScoped<IJobSeekerRepository, JobSeekerRepository>();
+builder.Services.AddScoped<IJobRepository, JobRepository>();
 
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IAdminService, AdminService>();
+builder.Services.AddScoped<ICompanyService, CompanyService>();
+builder.Services.AddScoped<IJobService, JobService>();
+
 builder.Services.AddScoped<IEmailService, EmailService>();
 builder.Services.AddSingleton<IPasswordHasher<User>, PasswordHasher<User>>();
 builder.Services.AddMemoryCache(); // For in memory caching
 builder.Services.AddLogging();
+
+// Add Cloudinary settings
+builder.Services.Configure<CloudinarySettings>(
+    builder.Configuration.GetSection("CloudinarySettings"));
+
+builder.Services.AddSingleton<CloudinaryService>();
 
 
 var app = builder.Build();

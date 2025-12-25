@@ -1,0 +1,2 @@
+2025-03-28 14:22:37.224 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7185/swagger/index.html - null null
+2025-03-28 14:22:37.375 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7185/swagger/index.html - 200 null t2025-03-28 14:22:37.375 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7185/swagger/index.html - 200 null text/html;charset=utf-8 156.4562ms

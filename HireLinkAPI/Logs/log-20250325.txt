@@ -1,0 +1,68 @@
+2025-03-25 16:27:17.392 +05:30 [WRN] The property 'Company.Images' is a collection or enumeration type with a value converter but with no value comparer. Set a value comparer to ensure the collection/enumeration elements are compared correctly.
+2025-03-25 16:27:17.544 +05:30 [WRN] The property 'Company.Images' is a collection or enumeration type with a value converter but with no value comparer. Set a value comparer to ensure the collection/enumeration elements are compared correctly.
+2025-03-25 16:27:17.544 +05:30 [WRN] The property 'Company.Images' is a collection or enumeration type with a value converter but with no value comparer. Set a value comparer to ensure the collection/enumeration elements are compared correctly.
+2025-03-25 16:27:43.899 +05:30 [WRN] The property 'Company.Images' is a collection or enumeration type with a value converter but with no value comparer. Set a value comparer to ensure the collection/enumeration elements are compared correctly.
+2025-03-25 16:27:44.376 +05:30 [INF] Executed DbCommand (27ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2025-03-25 16:27:44.399 +05:30 [INF] Executed DbCommand (17ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2025-03-25 16:27:44.570 +05:30 [INF] Executed DbCommand (7ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2025-03-25 16:27:44.573 +05:30 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2025-03-25 16:27:44.595 +05:30 [INF] Executed DbCommand (15ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [MigrationId], [ProductVersion]
+FROM [__EFMigrationsHistory]
+ORDER BY [MigrationId];
+2025-03-25 16:27:44.603 +05:30 [INF] Applying migration '20250325105718_AddCompanyAndSubscriptionPlan'.
+2025-03-25 16:27:44.831 +05:30 [INF] Executed DbCommand (193ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [SubscriptionPlans] (
+    [PlanId] int NOT NULL IDENTITY,
+    [PlanName] nvarchar(255) NOT NULL,
+    [Price] 2025-03-25 16:27:44.831 +05:30 [INF] Executed DbCommand (193ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [SubscriptionPlans] (
+    [PlanId] int NOT NULL IDENTITY2025-03-25 16:27:44.849 +05:30 [INF] Executed DbCommand (17ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [Companies] (
+    [CompanyId] int NOT NULL,
+    [CompanyName] nvarchar(255) NOT NULL,
+    [Industry] nvarchar(2025-03-25 16:27:44.849 +05:30 [INF] Executed DbCommand (17ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [Companies] (
+    [CompanyId] int NOT NULL,
+    [CompanyName] nvarchar(255) NOT NULL,
+    [Industry] nvarchar(255) NOT NULL,
+    [Website] nvarchar(max) NOT NULL,
+    [Location] nvarchar(255) NOT NULL,
+    [CompanySize] nvarchar(max) NOT NULL,
+    [AboutCompany] nvarchar(max) NOT NULL,
+    [CompanyLogo] nvarchar(max) NOT NULL,
+    [BackgroundDp] nvarchar(max) NOT NULL,
+    [Images] nvarchar(max) NULL,
+    [WorkingDays] nvarchar(max) NOT NULL,
+    [SubscriptionStatus] nvarchar(20) NOT NULL,
+    [SubscriptionPlanId] int NULL,
+    [CreatedAt] datetime2 NOT NULL,
+    [UpdatedAt] datetime2 NOT NULL,
+    CONSTRAINT [PK_Companies] PRIMARY KEY ([CompanyId]),
+    CONSTRAINT [FK_Comp2025-03-25 16:27:44.923 +05:30 [INF] Executed DbCommand (72ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+UPDATE [Users] SET [CreatedAt] = '2025-03-25T10:57:17.5396120Z'
+WHERE [UserId] = 1;
+SELECT @@ROWCOUNT;
+2025-03-25 16:27:44.927 +05:30 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+UPDATE [Users] SET [CreatedAt] = '2025-03-25T10:57:17.5396130Z'
+WHERE [UserId] = 2;
+SELECT @@ROWCOUNT;
+2025-03-25 16:27:44.930 +05:30 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+UPDATE [Users] SET [CreatedAt] = '2025-03-25T10:57:17.5396130Z'
+WHERE [UserId] = 3;
+SELECT @@ROWCOUNT;
+2025-03-25 16:27:44.932 +05:30 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+UPDATE [Users] SET [CreatedAt] = '2025-03-25T10:57:17.5396130Z'
+WHERE [UserId] = 4;
+SELECT @@ROWCOUNT;
+2025-03-25 16:27:44.939 +05:30 [INF] Executed DbCommand (7ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_Companies_SubscriptionPlanId] ON [Companies] ([SubscriptionPlanId]);
+2025-03-25 16:27:44.944 +05:30 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
+VALUES (N'20250325105718_AddCompanyAndSubscriptionPlan2025-03-25 16:27:44.944 +05:30 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
+VALUES (N'20250325105718_AddCompanyAndSubscriptionPlan', N'8.0.5');

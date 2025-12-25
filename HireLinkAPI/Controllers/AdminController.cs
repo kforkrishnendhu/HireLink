@@ -20,7 +20,7 @@
                 success = true,
                 data = new
                 {
-                    jobSeekers = result.Users,
+                    jobSeekers = result.Items,
                     totalCount = result.TotalCount
                 }
             });
@@ -66,7 +66,7 @@
                 success = true,
                 data = new
                 {
-                    companies = result.Users,
+                    companies = result.Items,
                     totalCount = result.TotalCount
                 }
             });

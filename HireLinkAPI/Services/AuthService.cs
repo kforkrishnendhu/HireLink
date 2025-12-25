@@ -5,6 +5,8 @@ namespace HireLinkAPI.Services
 	public class AuthService : IAuthService
 	{
 		private readonly IUserRepository _userRepository;
+        private readonly ICompanyRepository _companyRepository;
+        private readonly IJobSeekerRepository _jobSeekerRepository;
         private readonly IPasswordHasher<User> _passwordHasher;
         private readonly IConfiguration _configuration;
         private readonly IEmailService _emailService;
@@ -13,6 +15,8 @@ namespace HireLinkAPI.Services
         private readonly IMapper _mapper; // Add AutoMapper
 
         public AuthService(IUserRepository userRepository,
+            ICompanyRepository companyRepository,
+            IJobSeekerRepository jobSeekerRepository,
             IPasswordHasher<User> passwordHasher,
             IConfiguration configuration,
             IEmailService emailService,
@@ -21,6 +25,8 @@ namespace HireLinkAPI.Services
             IMapper mapper)
 		{
 			_userRepository = userRepository;
+            _companyRepository = companyRepository;
+            _jobSeekerRepository = jobSeekerRepository;
             _passwordHasher = passwordHasher;
             _configuration = configuration;
             _emailService = emailService;
@@ -212,19 +218,71 @@ namespace HireLinkAPI.Services
             {
                 return "User already exists..";
             }
-            var user = new User
+            try
             {
-                FullName = userRegisterDto.FullName,
-                Email = userRegisterDto.Email,
-                PasswordHash = _passwordHasher.HashPassword(null!, userRegisterDto.Password),
-                Role = userRegisterDto.Role
-            };
-            await _userRepository.AddAsync(user);
+                await _userRepository.BeginTransactionAsync(); 
 
-            // Remove outdated cache
-            _cache.Remove("AllUsers");
 
-            return "User registered successfully.";
+                var user = new User
+                {
+                    FullName = userRegisterDto.FullName,
+                    Email = userRegisterDto.Email,
+                    PasswordHash = _passwordHasher.HashPassword(null!, userRegisterDto.Password),
+                    Role = userRegisterDto.Role
+                };
+                await _userRepository.AddAsync(user);
+
+                Console.WriteLine("User added with ID: " + user.UserId);
+
+
+                if (userRegisterDto.Role == "Company")
+                {
+                    var company = new Company
+                    {
+                        CompanyId = user.UserId,
+                        CompanyName = " ", 
+                        Industry = " ",   
+                        Website = " ",               
+                        Location = " ",    
+                        CompanySize = " ",      
+                        AboutCompany = "",            
+                        CompanyLogo = "",           
+                        BackgroundDp = " ",          
+                        Images = new List<string>(),  
+                        WorkingDays = " ",           
+                        SubscriptionStatus = " ", 
+                        SubscriptionPlanId = null,    
+                        CreatedAt = DateTime.UtcNow,
+                        UpdatedAt = DateTime.UtcNow
+                    };
+                    await _companyRepository.AddAsync(company);
+                }
+                else if (userRegisterDto.Role == "JobSeeker")
+                {
+                    var jobSeeker = new JobSeeker
+                    {
+                        JobSeekerId = user.UserId,
+                        Bio = "",
+                        GitHubUrl = "",
+                        LinkedInUrl = "",
+                        SalaryRange = ""
+                    };
+                    await _jobSeekerRepository.AddAsync(jobSeeker);
+                }
+
+                await _userRepository.CommitTransactionAsync(); 
+
+
+                _cache.Remove("AllUsers");
+
+                return "User registered successfully.";
+            }
+            catch (Exception ex)
+            {
+                await _userRepository.RollbackTransactionAsync(); 
+                Console.WriteLine($"Error during registration: {ex.Message}");
+                return "Registration failed due to an error.";
+            }
         }
 
         public async Task<bool> SendPasswordResetEmailAsync(string email)
