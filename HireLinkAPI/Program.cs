@@ -10,13 +10,17 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 
+var allowedOrigins=builder.Configuration["ALLOWED_ORIGINS"]?
+    .Split(',', StringSplitOptions.RemoveEmptyEntries);
+
+
 var corsPolicy = "_myAllowSpecificOrigins";
 builder.Services.AddCors(options =>
 {
     options.AddPolicy(corsPolicy,
         policy =>
         {
-            policy.WithOrigins("http://localhost:4200") 
+            policy.WithOrigins(allowedOrigins!) 
                   .AllowAnyHeader()
                   .AllowAnyMethod();
         });
@@ -114,7 +118,7 @@ builder.Services.AddSwaggerGen(c =>
 Log.Logger = new LoggerConfiguration()
     .ReadFrom.Configuration(builder.Configuration)  // Reads from appsettings.json
     .Enrich.FromLogContext() 
-    .WriteTo.Console()  // Logs to console
+    .WriteTo.Console()  
     .WriteTo.File("Logs/log-.txt", rollingInterval: RollingInterval.Day) // Logs to file
     .CreateLogger();
 
@@ -133,7 +137,7 @@ builder.Services.AddEndpointsApiExplorer();
 
 
 builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>)); // Register Generic Repository
-builder.Services.AddScoped<IUserRepository, UserRepository>(); // Register UserRepository
+builder.Services.AddScoped<IUserRepository, UserRepository>(); 
 builder.Services.AddScoped<ICompanyRepository, CompanyRepository>();
 builder.Services.AddScoped<IJobSeekerRepository, JobSeekerRepository>();
 builder.Services.AddScoped<IJobRepository, JobRepository>();
@@ -142,6 +146,7 @@ builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IAdminService, AdminService>();
 builder.Services.AddScoped<ICompanyService, CompanyService>();
 builder.Services.AddScoped<IJobService, JobService>();
+builder.Services.AddScoped<IJobSeekerService, JobSeekerService>();
 
 builder.Services.AddScoped<IEmailService, EmailService>();
 builder.Services.AddSingleton<IPasswordHasher<User>, PasswordHasher<User>>();
@@ -169,6 +174,8 @@ app.UseSerilogRequestLogging(); // Log every request using serilog
 app.UseCors(corsPolicy);
 
 app.UseHttpsRedirection();
+
+app.UseMiddleware<ExceptionMiddleware>();  //error middleware
 
 app.UseAuthentication();
 

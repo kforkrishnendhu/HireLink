@@ -22,6 +22,9 @@ global using Microsoft.Extensions.Caching.Distributed;
 global using Newtonsoft.Json;
 global using MailKit.Net.Smtp;
 global using MimeKit;
+global using Microsoft.OpenApi.Models;
+global using Swashbuckle.AspNetCore.SwaggerGen;
+
 
 
 // Your project-specific namespaces

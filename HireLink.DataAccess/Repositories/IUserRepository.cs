@@ -1,6 +1,4 @@
-﻿using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Database;
-
-namespace HireLink.DataAccess.Repositories
+﻿namespace HireLink.DataAccess.Repositories
 {
     public interface IUserRepository : IRepository<User>
     {
@@ -10,11 +8,11 @@ namespace HireLink.DataAccess.Repositories
         Task<User?> GetUserByIdAsync(int id);
         Task<bool> UserExistsAsync(string email);
 
-        // Job Seeker Management
+        // Job Seeker User Management
         Task<PaginatedResult<JobSeekerDto>> GetAllJobSeekersAsync(int page, int pageSize, string? search);
         Task<User?> GetJobSeekerByIdAsync(int id);
 
-        // Company Management
+        // Company User Management
         Task<PaginatedResult<CompanyDto>> GetAllCompaniesAsync(int page, int pageSize, string? search);
         Task<User?> GetCompanyByIdAsync(int id);
         Task<User?> GetUserByRefreshTokenAsync(string refreshToken);

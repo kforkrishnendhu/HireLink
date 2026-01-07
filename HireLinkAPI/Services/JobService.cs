@@ -1,8 +1,8 @@
 ﻿using System;
 namespace HireLinkAPI.Services
 {
-	public class JobService :IJobService
-	{
+    public class JobService : IJobService
+    {
         private readonly IJobRepository _jobRepository;
         private readonly IMapper _mapper; // AutoMapper instance
 
@@ -40,6 +40,42 @@ namespace HireLinkAPI.Services
             await _jobRepository.DeleteAsync(job);
             return true;
         }
+
+        public async Task<JobDto?> CreateJobAsync(JobCreateDto dto)
+        {
+            var job = new Job
+            {
+                CompanyId = dto.CompanyId,
+                JobTitle = dto.JobTitle,
+                JobDescription = dto.JobDescription,
+                Requirements = dto.Requirements,
+                Location = dto.Location,
+                JobType = dto.JobType,
+                SalaryRange = dto.SalaryRange,
+                Status = dto.Status,
+                ExpiryDate = dto.ExpiryDate,
+                CreatedAt = DateTime.UtcNow,
+                UpdatedAt = DateTime.UtcNow
+            };
+
+            await _jobRepository.AddAsync(job);
+            return new JobDto
+            {
+                JobId = job.JobId,
+                CompanyId = job.CompanyId,
+                JobTitle = job.JobTitle,
+                JobDescription = job.JobDescription,
+                Requirements = job.Requirements,
+                Location = job.Location,
+                JobType = job.JobType,
+                SalaryRange = job.SalaryRange,
+                Status = job.Status,
+                ExpiryDate = job.ExpiryDate,
+                CreatedAt = job.CreatedAt,
+                UpdatedAt = job.UpdatedAt
+            };
+        }
+
     }
 }
 

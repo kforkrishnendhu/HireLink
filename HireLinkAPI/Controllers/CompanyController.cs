@@ -23,8 +23,8 @@ namespace HireLinkAPI.Controllers
         public async Task<IActionResult> Profile(int id)
         {
             var company = await _companyService.GetCompanyByIdAsync(id);
-            if (company == null)
-                return NotFound(new { success = false, message = "Company not found." });
+            // if (company == null)
+            //     return NotFound(new { success = false, message = "Company not found." });
 
             return Ok(new { success = true, data = company });
         }
@@ -33,8 +33,8 @@ namespace HireLinkAPI.Controllers
         public async Task<IActionResult> UpdateProfile(int id, [FromBody] CompanyProfileDto companyProfileDto)
         {
             var updatedProfile = await _companyService.UpdateCompanyProfileAsync(id, companyProfileDto);
-            if (updatedProfile==null)
-                return NotFound(new { success = false, message = "Company not found." });
+            // if (updatedProfile==null)
+            //     return NotFound(new { success = false, message = "Company not found." });
 
             return Ok(new { success = true, data=updatedProfile });
         }

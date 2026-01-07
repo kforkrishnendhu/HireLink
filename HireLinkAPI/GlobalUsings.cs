@@ -6,6 +6,7 @@ global using Microsoft.AspNetCore.Mvc;
 global using Microsoft.EntityFrameworkCore;
 global using System.Security.Claims;
 global using System.Text;
+global using System.Text.Json;
 global using Microsoft.AspNetCore.Identity;
 global using Microsoft.AspNetCore.Authentication.JwtBearer;
 global using Serilog;
@@ -42,4 +43,6 @@ global using HireLink.DataAccess.Repositories;
 global using HireLink.Models.Validators;
 global using FluentValidation.AspNetCore;
 global using HireLinkAPI.Middlewares;
+global using System.Net;
 
+global using HireLinkAPI.Exceptions;

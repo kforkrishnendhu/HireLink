@@ -17,7 +17,7 @@ namespace HireLinkAPI.Services
         {
             var company = await _companyRepository.GetCompanyByIdAsync(id);
             if (company == null)
-                return null;
+                throw new NotFoundException("Company not found");
             var dto = _mapper.Map<CompanyProfileDto>(company);
             dto.IsProfileCompleted = IsCompanyProfileCompleted(company);
             return dto;
@@ -36,7 +36,8 @@ namespace HireLinkAPI.Services
         public async Task<CompanyProfileDto?> UpdateCompanyProfileAsync(int companyId, CompanyProfileDto updatedCompanyProfileDto)
         {
             var company = await _companyRepository.GetCompanyByIdAsync(companyId);
-            if (company == null) return null;
+            if (company == null) 
+                throw new NotFoundException("Company not found");
 
             _mapper.Map(updatedCompanyProfileDto, company);
             await _companyRepository.UpdateAsync(company);

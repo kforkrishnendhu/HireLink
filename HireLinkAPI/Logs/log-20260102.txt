@@ -1,0 +1,40 @@
+2026-01-02 13:44:44.726 +05:30 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5201/api/Company/profile/1016 - null null
+2026-01-02 13:44:44.817 +05:30 [INF] CORS policy execution successful.
+2026-01-02 13:44:44.818 +05:30 [INF] HTTP OPTIONS /api/Company/profile/1016 responded 204 in 1.8434 ms
+2026-01-02 13:44:44.820 +05:30 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5201/api/Company/profile/1016 - 204 null n2026-01-02 13:2026-01-02 13:44:44.820 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5201/api/Company/profile/1016 - null null
+2026-01-02 13:44:44.822 +05:30 [INF] CORS policy execution successful.
+2026-01-02 13:44:44.830 +05:30 [INF] Failed to validate the token.
+Microsoft.IdentityModel.Tokens.SecurityTokenExpiredException: I2026-01-02 13:44:44.830 +05:30 [INF] Failed to validate the token.
+Microsoft.IdentityModel.Tokens.SecurityTokenExpiredException: IDX10223: Lifetime validation failed. The token is expired. ValidTo (UTC): '1/1/2026 11:51:49 AM', Current time (UTC): '1/2/2026 8:14:44 AM'.
+   at Microsoft.IdentityModel.Tokens.Validators.ValidateLifetime(Nullable`1 notBefore, Nullable`1 expires, SecurityToken securityToken, TokenValidationParameters validationParameters)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebTokenHandler.ValidateTokenPayloadAsync(JsonWebToken jsonWebToken, TokenValidationParameters validationParameters, BaseConfiguration configuration)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebTokenHan2026-01-02 13:44:44.839 +05:30 [INF] Bearer was not authenticated. Failure message: IDX10223: Lifetime validation failed. The toke2026-01-02 13:44:44.839 +05:30 [INF] Bearer was not authenticated. Failure message: IDX10223: Lifeti2026-01-02 13:44:44.841 +05:30 [INF] Authorization failed. These requirements were not met:
+RolesAuthorizationRequirement:User.IsI2026-01-02 13:44:44.841 +05:30 [INF] Authorization failed. Th2026-01-02 13:44:44.845 +05:30 [INF] AuthenticationScheme: Bearer was challenged.
+2026-01-02 13:44:44.845 +05:30 [INF] HTTP GET /api/Company/profile/1016 responded 401 in 23.4958 ms
+2026-01-02 13:44:44.847 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5201/api/Company/profile/1016 - 401 0 null 26.2026-012026-01-02 13:47:09.745 +05:30 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5201/api/Company/profile/1016 - null null
+2026-01-02 13:47:09.747 +05:30 [INF] CORS policy execution successful.
+2026-01-02 13:47:09.748 +05:30 [INF] HTTP OPTIONS /api/Company/profile/1016 responded 204 in 0.7630 ms
+2026-01-02 13:47:09.748 +05:30 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5201/api/Company/profile/1016 - 204 null n2026-01-02 132026-01-02 13:47:09.750 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5201/api/Company/profile/1016 - null null
+2026-01-02 13:47:09.751 +05:30 [INF] CORS policy execution successful.
+2026-01-02 13:47:09.758 +05:30 [INF] Failed to validate the token.
+Microsoft.IdentityModel.Tokens.SecurityTokenExpiredException: I2026-01-02 13:47:09.758 +05:30 [INF] Failed to validate the token.
+Microsoft.IdentityModel.Tokens.SecurityTokenExpiredException: IDX10223: Lifetime validation failed. The token is expired. ValidTo (UTC): '1/1/2026 11:51:49 AM', Current time (UTC): '1/2/2026 8:17:09 AM'.
+   at Microsoft.IdentityModel.Tokens.Validators.ValidateLifetime(Nullable`1 notBefore, Nullable`1 expires, SecurityToken securityToken, TokenValidationParameters validationParameters)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebTokenHandler.ValidateTokenPayloadAsync(JsonWebToken jsonWebToken, TokenValidationParameters validationParameters, BaseConfiguration configuration)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebTokenHan2026-01-02 13:47:09.762 +05:30 [INF] Bearer was not authenticated. Failure message: IDX10223: Lifetime validation failed. The toke2026-01-02 13:47:09.762 +05:30 [INF] Bearer was not authenticated. Failure message: IDX10223: Lifeti2026-01-02 13:47:09.763 +05:30 [INF] Authorization failed. These requirements were not met:
+RolesAuthorizationRequirement:User.IsI2026-01-02 13:47:09.763 +05:30 [INF] Authorization failed. Th2026-01-02 13:47:09.763 +05:30 [INF] AuthenticationScheme: Bearer was challenged.
+2026-01-02 13:47:09.763 +05:30 [INF] HTTP GET /api/Company/profile/1016 responded 401 in 12.5568 ms
+2026-01-02 13:47:09.763 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5201/api/Company/profile/1016 - 401 0 null 13.2026-012026-01-02 14:07:14.488 +05:30 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5201/api/Company/profile/1016 - null null
+2026-01-02 14:07:14.508 +05:30 [INF] CORS policy execution successful.
+2026-01-02 14:07:14.515 +05:30 [INF] HTTP OPTIONS /api/Company/profile/1016 responded 204 in 23.9285 ms
+2026-01-02 14:07:14.516 +05:30 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5201/api/Company/profile/1016 - 204 null n2026-01-02 14:2026-01-02 14:07:14.519 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5201/api/Company/profile/1016 - null null
+2026-01-02 14:07:14.520 +05:30 [INF] CORS policy execution successful.
+2026-01-02 14:07:14.545 +05:30 [INF] Failed to validate the token.
+Microsoft.IdentityModel.Tokens.SecurityTokenExpiredException: I2026-01-02 14:07:14.545 +05:30 [INF] Failed to validate the token.
+Microsoft.IdentityModel.Tokens.SecurityTokenExpiredException: IDX10223: Lifetime validation failed. The token is expired. ValidTo (UTC): '1/1/2026 11:51:49 AM', Current time (UTC): '1/2/2026 8:37:14 AM'.
+   at Microsoft.IdentityModel.Tokens.Validators.ValidateLifetime(Nullable`1 notBefore, Nullable`1 expires, SecurityToken securityToken, TokenValidationParameters validationParameters)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebTokenHandler.ValidateTokenPayloadAsync(JsonWebToken jsonWebToken, TokenValidationParameters validationParameters, BaseConfiguration configuration)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebTokenHan2026-01-02 14:07:14.550 +05:30 [INF] Bearer was not authenticated. Failure message: IDX10223: Lifetime validation failed. The toke2026-01-02 14:07:14.550 +05:30 [INF] Bearer was not authenticated. Failure message: IDX10223: Lifeti2026-01-02 14:07:14.556 +05:30 [INF] Authorization failed. These requirements were not met:
+RolesAuthorizationRequirement:User.IsI2026-01-02 14:07:14.556 +05:30 [INF] Authorization failed. Th2026-01-02 14:07:14.559 +05:30 [INF] AuthenticationScheme: Bearer was challenged.
+2026-01-02 14:07:14.565 +05:30 [INF] HTTP GET /api/Company/profile/1016 responded 401 in 44.2578 ms
+2026-01-02 14:07:14.565 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5201/api/Company/profile/1016 - 401 0 null 46.2026-01-02 14:07:14.565 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5201/api/Company/profile/1016 - 401 0 null 46.6507ms

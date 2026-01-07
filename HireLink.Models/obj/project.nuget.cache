@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "sAzesg8Sgrs=",
+  "dgSpecHash": "YoxAd+Hj8oE=",
   "success": true,
-  "projectFilePath": "/Users/krishnendhuarun/BroCamp/BCR04/Week23/HireLinkAPI/HireLink.Models/HireLink.Models.csproj",
+  "projectFilePath": "/Users/krishnendhuarun/BroCamp/BCR04/Week23/ProjectHireLink/HireLinkAPI/HireLink.Models/HireLink.Models.csproj",
   "expectedPackageFiles": [
     "/Users/krishnendhuarun/.nuget/packages/automapper/12.0.1/automapper.12.0.1.nupkg.sha512",
     "/Users/krishnendhuarun/.nuget/packages/automapper.extensions.microsoft.dependencyinjection/12.0.1/automapper.extensions.microsoft.dependencyinjection.12.0.1.nupkg.sha512",

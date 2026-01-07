@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "/Users/krishnendhuarun/BroCamp/BCR04/Week23/HireLinkAPI/HireLink.DataAccess/HireLink.DataAccess.csproj": {}
+    "/Users/krishnendhuarun/BroCamp/BCR04/Week23/ProjectHireLink/HireLinkAPI/HireLink.DataAccess/HireLink.DataAccess.csproj": {}
   },
   "projects": {
-    "/Users/krishnendhuarun/BroCamp/BCR04/Week23/HireLinkAPI/HireLink.DataAccess/HireLink.DataAccess.csproj": {
+    "/Users/krishnendhuarun/BroCamp/BCR04/Week23/ProjectHireLink/HireLinkAPI/HireLink.DataAccess/HireLink.DataAccess.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/krishnendhuarun/BroCamp/BCR04/Week23/HireLinkAPI/HireLink.DataAccess/HireLink.DataAccess.csproj",
+        "projectUniqueName": "/Users/krishnendhuarun/BroCamp/BCR04/Week23/ProjectHireLink/HireLinkAPI/HireLink.DataAccess/HireLink.DataAccess.csproj",
         "projectName": "HireLink.DataAccess",
-        "projectPath": "/Users/krishnendhuarun/BroCamp/BCR04/Week23/HireLinkAPI/HireLink.DataAccess/HireLink.DataAccess.csproj",
+        "projectPath": "/Users/krishnendhuarun/BroCamp/BCR04/Week23/ProjectHireLink/HireLinkAPI/HireLink.DataAccess/HireLink.DataAccess.csproj",
         "packagesPath": "/Users/krishnendhuarun/.nuget/packages/",
-        "outputPath": "/Users/krishnendhuarun/BroCamp/BCR04/Week23/HireLinkAPI/HireLink.DataAccess/obj/",
+        "outputPath": "/Users/krishnendhuarun/BroCamp/BCR04/Week23/ProjectHireLink/HireLinkAPI/HireLink.DataAccess/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "/Users/krishnendhuarun/.nuget/NuGet/NuGet.Config"
@@ -20,15 +20,14 @@
           "net8.0"
         ],
         "sources": {
-          "/usr/local/share/dotnet/library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "/Users/krishnendhuarun/BroCamp/BCR04/Week23/HireLinkAPI/HireLink.Models/HireLink.Models.csproj": {
-                "projectPath": "/Users/krishnendhuarun/BroCamp/BCR04/Week23/HireLinkAPI/HireLink.Models/HireLink.Models.csproj"
+              "/Users/krishnendhuarun/BroCamp/BCR04/Week23/ProjectHireLink/HireLinkAPI/HireLink.Models/HireLink.Models.csproj": {
+                "projectPath": "/Users/krishnendhuarun/BroCamp/BCR04/Week23/ProjectHireLink/HireLinkAPI/HireLink.Models/HireLink.Models.csproj"
               }
             }
           }
@@ -129,18 +128,18 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/8.0.401/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/8.0.404/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "/Users/krishnendhuarun/BroCamp/BCR04/Week23/HireLinkAPI/HireLink.Models/HireLink.Models.csproj": {
+    "/Users/krishnendhuarun/BroCamp/BCR04/Week23/ProjectHireLink/HireLinkAPI/HireLink.Models/HireLink.Models.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/krishnendhuarun/BroCamp/BCR04/Week23/HireLinkAPI/HireLink.Models/HireLink.Models.csproj",
+        "projectUniqueName": "/Users/krishnendhuarun/BroCamp/BCR04/Week23/ProjectHireLink/HireLinkAPI/HireLink.Models/HireLink.Models.csproj",
         "projectName": "HireLink.Models",
-        "projectPath": "/Users/krishnendhuarun/BroCamp/BCR04/Week23/HireLinkAPI/HireLink.Models/HireLink.Models.csproj",
+        "projectPath": "/Users/krishnendhuarun/BroCamp/BCR04/Week23/ProjectHireLink/HireLinkAPI/HireLink.Models/HireLink.Models.csproj",
         "packagesPath": "/Users/krishnendhuarun/.nuget/packages/",
-        "outputPath": "/Users/krishnendhuarun/BroCamp/BCR04/Week23/HireLinkAPI/HireLink.Models/obj/",
+        "outputPath": "/Users/krishnendhuarun/BroCamp/BCR04/Week23/ProjectHireLink/HireLinkAPI/HireLink.Models/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "/Users/krishnendhuarun/.nuget/NuGet/NuGet.Config"
@@ -149,7 +148,6 @@
           "net8.0"
         ],
         "sources": {
-          "/usr/local/share/dotnet/library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -254,7 +252,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/8.0.401/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/8.0.404/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

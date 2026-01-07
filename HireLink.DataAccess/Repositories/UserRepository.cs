@@ -94,7 +94,7 @@ namespace HireLink.DataAccess.Repositories
             // Return paginated response
             return new PaginatedResult<JobSeekerDto>
             {
-                Users = jobSeekers,
+                Items = jobSeekers,
                 TotalCount = totalCount
             };
           
@@ -132,7 +132,7 @@ namespace HireLink.DataAccess.Repositories
             // Return paginated response
             return new PaginatedResult<CompanyDto>
             {
-                Users = companies,
+                Items = companies,
                 TotalCount = totalCount
             };
 

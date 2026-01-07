@@ -1,4 +1,6 @@
-﻿namespace HireLink.DataAccess.Repositories
+﻿using Microsoft.EntityFrameworkCore;
+
+namespace HireLink.DataAccess.Repositories
 {
     public class Repository<T> : IRepository<T> where T : class
     {
@@ -43,6 +45,23 @@
             _dbSet.Remove(entity);
             await _context.SaveChangesAsync();
         }
+
+        // Transaction methods
+        public async Task BeginTransactionAsync()
+        {
+            await _context.Database.BeginTransactionAsync();
+        }
+
+        public async Task CommitTransactionAsync()
+        {
+            await _context.Database.CommitTransactionAsync();
+        }
+
+        public async Task RollbackTransactionAsync()
+        {
+            await _context.Database.RollbackTransactionAsync();
+        }
+
     }
 }
 

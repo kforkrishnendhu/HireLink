@@ -24,6 +24,11 @@ global using Newtonsoft.Json;
 global using MailKit.Net.Smtp;
 global using MimeKit;
 global using System.Linq.Expressions;
+global using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Database;
+
+
+global using System.Text.Json;
+global using JsonSerializer = System.Text.Json.JsonSerializer;
 
 
 // Your project-specific namespaces

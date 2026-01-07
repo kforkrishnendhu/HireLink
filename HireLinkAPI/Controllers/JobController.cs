@@ -4,8 +4,6 @@ using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 
-// For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-
 namespace HireLinkAPI.Controllers
 {
     [Route("api/[controller]")]
@@ -43,6 +41,26 @@ namespace HireLinkAPI.Controllers
 
             return Ok(new { success = true, data = job });
         }
+
+        [HttpPost("create")]
+        public async Task<IActionResult> CreateJob([FromBody] JobCreateDto jobDto)
+        {
+            if (!ModelState.IsValid)
+                return BadRequest(new { success = false, message = "Invalid job data." });
+
+            var createdJob = await _jobService.CreateJobAsync(jobDto);
+
+            if (createdJob == null)
+                return BadRequest(new { success = false, message = "Job creation failed." });
+
+            return Ok(new
+            {
+                success = true,
+                message = "Job created successfully.",
+                data = createdJob
+            });
+        }
+
 
         [HttpDelete("delete-job/{jobId}")]
         public async Task<IActionResult> DeleteJob(int jobId)
